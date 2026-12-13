@@ -33,6 +33,14 @@ const DRY = args.includes('--dry-run')
 const ROOT = args.find(a => !a.startsWith('--')) || 'saree-images'
 
 const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' }
+// Photo order inside a saree folder:
+//  - if any file name starts with a number (1.jpg, 2-pallu.jpg ...), plain number order is used: YOU control it.
+//  - otherwise a file with "front" or "main" in its name goes first, and "back", "side", "detail", "closeup"
+//    go last; everything else stays alphabetical in between.
+const rank = n => /front|main|cover/i.test(n) ? 0 : /back|rear|side|detail|close|zoom|pallu|border/i.test(n) ? 2 : 1
+const orderPhotos = names => names.some(n => /^\d/.test(n))
+  ? [...names].sort(natural)
+  : [...names].sort((a, b) => rank(a) - rank(b) || natural(a, b))
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
 const safe = s => s.trim().replace(/\s+/g, '-').replace(/[^A-Za-z0-9._-]/g, '')
 
@@ -66,19 +74,28 @@ if (!DRY) {
   if (!b.public) console.warn(`WARNING: bucket "${BUCKET}" is private, so the image URLs will not load on the website. Edit the bucket and make it Public.`)
 }
 
-const folders = readdirSync(ROOT, { withFileTypes: true })
-  .filter(d => d.isDirectory() && !d.name.startsWith('.') && d.name !== '__MACOSX')
-  .map(d => d.name).sort(natural)
+// Find saree folders at any depth: a folder that directly holds images is a saree folder (so an extra
+// wrapper folder from the zip, e.g. saree-images/vastrika/192/, is fine).
+const isImage = f => TYPES[path.extname(f).toLowerCase()] && !f.startsWith('.') && !f.startsWith('._')
+const folders = []   // paths relative to ROOT
+const walk = rel => {
+  const dir = path.join(ROOT, rel)
+  const entries = readdirSync(dir, { withFileTypes: true })
+  const subs = entries.filter(d => d.isDirectory() && !d.name.startsWith('.') && d.name !== '__MACOSX')
+  if (rel && entries.some(e => e.isFile() && isImage(e.name))) folders.push(rel)
+  else if (rel && !subs.length) folders.push(rel)      // empty folder: reported below
+  for (const d of subs) walk(path.join(rel, d.name))
+}
+walk('')
+folders.sort(natural)
 
 const manifest = {}
 const unknown = [], empty = [], failed = []
 let uploaded = 0, removed = 0
 
 for (const folder of folders) {
-  const code = resolveCode(folder)
-  const files = readdirSync(path.join(ROOT, folder))
-    .filter(f => TYPES[path.extname(f).toLowerCase()] && !f.startsWith('.') && !f.startsWith('._'))
-    .sort(natural)
+  const code = resolveCode(path.basename(folder))
+  const files = orderPhotos(readdirSync(path.join(ROOT, folder)).filter(isImage))
   if (!files.length) { empty.push(folder); continue }
   if (!knownSkus.has(code)) { unknown.push(folder); continue }   // never create stray folders in the bucket
 

@@ -96,10 +96,10 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
       <div class="lg:col-span-7 flex flex-col gap-gutter-md">
         <div class="overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
-          <img id="main-img" src="${esc(src_(slots[0]))}" alt="${esc(s.name)}" class="img-fallback w-full h-[420px] sm:h-[560px] object-cover rounded-md">
+          <img id="main-img" src="${esc(src_(slots[0]))}" alt="${esc(s.name)}" class="img-fallback w-full h-[420px] sm:h-[560px] object-contain bg-light-surface-container rounded-md">
         </div>
         <div class="grid grid-cols-4 gap-gutter-sm">
-          ${slots.map((p, i) => `<button type="button" class="thumb" data-thumb="${i}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}"><img src="${esc(src_(p))}" alt="${esc(s.name)} photo ${i + 1}" class="img-fallback h-24 w-full object-cover"></button>`).join('')}
+          ${slots.map((p, i) => `<button type="button" class="thumb" data-thumb="${i}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}"><img src="${esc(src_(p))}" alt="${esc(s.name)} photo ${i + 1}" class="img-fallback h-24 w-full object-cover object-top"></button>`).join('')}
         </div>
       </div>
       <div class="lg:col-span-5 flex flex-col gap-gutter-md">

@@ -212,7 +212,7 @@
         <div class="flex flex-col gap-gutter-sm">
           <div class="relative overflow-hidden rounded-sm bg-light-surface-container">
             <a href="${href}" class="block w-full" aria-label="View details of ${esc(s.name)}">
-              <img src="${esc(VW.imgSrc(s))}" alt="${esc(s.name)}" loading="lazy" class="img-fallback h-56 sm:h-72 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <img src="${esc(VW.imgSrc(s))}" alt="${esc(s.name)}" loading="lazy" class="img-fallback h-56 sm:h-72 w-full object-cover object-top transition-transform duration-surface-enter group-hover:scale-105">
             </a>
             ${s.badge ? `<span class="absolute top-2 left-2 rounded-full bg-light-surface-container-lowest/95 px-gutter-sm py-0.5 font-label text-label-sm text-light-primary border border-light-outline-variant">${esc(s.badge)}</span>` : ''}
             <button type="button" data-wish="${s.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove' : 'Save'} ${esc(s.name)} ${wished ? 'from' : 'to'} wishlist" class="absolute top-2 right-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:border-brand-gold">
