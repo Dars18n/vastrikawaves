@@ -21,6 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 HIDE_UNPRICED = '--hide-unpriced' in sys.argv
 SRC = pathlib.Path(args[0]) if args else ROOT / 'tools/source/Details_for_website.xlsx'
+_img = ROOT / 'tools/source/saree-images.json'   # written by upload-images.mjs: { SKU: [photo URLs] }
+SAREE_IMAGES = json.loads(_img.read_text(encoding='utf-8')) if _img.exists() else {}
 
 # ------------------------------------------------------------------ TAXONOMY
 # Fabric: master category -> sub categories (client's "Filter based on Fabric" list, grouped).
@@ -253,6 +255,8 @@ for r in rows:
         'madeBy': made_txt or None, 'contrastBorder': {'yes': True, 'no': False}.get(clean(contrast).lower()),
         'photo': has_photo, 'sn': sn,
     }
+    if SAREE_IMAGES.get(sku):   # photos uploaded to Supabase by upload-images.mjs
+        p['images'] = SAREE_IMAGES[sku]; p['image'] = SAREE_IMAGES[sku][0]; p['photo'] = True
     if sold: p['active'] = False; p['soldOut'] = True
     elif sp is None and HIDE_UNPRICED: p['active'] = False
     products.append(p)
