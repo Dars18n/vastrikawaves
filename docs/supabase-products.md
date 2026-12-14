@@ -69,6 +69,14 @@ After everything works you can delete the old project on your friend's account (
 
 Sarees you add by hand in the dashboard are never changed or hidden by the sync script.
 
+The sync script only sends sarees that have photos (add `--with-no-photo` to send all). To permanently remove every saree without photos from the database, run in the SQL Editor:
+
+```sql
+delete from public.catalog where coalesce(cardinality(images), 0) = 0;
+```
+
+Deleted sarees can only come back from the Excel sheet (once they have photos, or with `--with-no-photo`).
+
 ## How it is secured
 
 - Row-level security is on. The website uses only the **publishable** key, which can **read** sarees that are `active`, and nothing else.

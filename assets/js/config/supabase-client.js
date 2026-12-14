@@ -3,8 +3,8 @@
  * assets/js/data/catalog-db.js (window.VW_SUPABASE). Never put the service_role key in website code. */
 (function () {
   const cfg = window.VW_SUPABASE || {
-    url: 'https://tqhgxxqmzkxeyvzjljep.supabase.co',
-    key: 'sb_publishable_SsEwG9Dlf2Ctf6bvv2uv4g_EJ47kJU-',
+    url: 'https://qrluyaittantksuostiz.supabase.co',
+    key: 'sb_publishable_1m8aTsvji2dbqsoEKHjPpw_qm10A9HT',
   };
   if (window.supabase && window.supabase.createClient) window.sb = window.supabase.createClient(cfg.url, cfg.key);
 })();

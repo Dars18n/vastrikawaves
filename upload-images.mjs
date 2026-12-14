@@ -23,7 +23,7 @@ import { createClient } from '@supabase/supabase-js'
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs'
 import path from 'node:path'
 
-const SUPABASE_URL = 'https://tqhgxxqmzkxeyvzjljep.supabase.co'
+const SUPABASE_URL = 'https://qrluyaittantksuostiz.supabase.co'
 const BUCKET = 'sarees'
 const PRODUCTS_JS = 'assets/js/data/products.js'
 const MANIFEST = 'tools/source/saree-images.json'

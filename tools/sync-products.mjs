@@ -4,6 +4,7 @@
  * Run from the project folder (PowerShell):
  *   $env:SUPABASE_SERVICE_KEY="your-secret-key"; node tools/sync-products.mjs
  *   node tools/sync-products.mjs --dry-run     show what would change, change nothing (no key needed)
+ *   node tools/sync-products.mjs --with-no-photo   also send sarees that have no photo (default: only sarees with photos)
  *   node tools/sync-products.mjs --new-only    only ADD sarees that are not in the database yet;
  *                                              rows already there (and your dashboard edits) are left alone
  *
@@ -19,11 +20,12 @@ import { createClient } from '@supabase/supabase-js'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 
-const SUPABASE_URL = 'https://tqhgxxqmzkxeyvzjljep.supabase.co'
+const SUPABASE_URL = 'https://qrluyaittantksuostiz.supabase.co'
 const PRODUCTS_JS = 'assets/js/data/products.js'
 const args = process.argv.slice(2)
 const DRY = args.includes('--dry-run')
 const NEW_ONLY = args.includes('--new-only')
+const WITH_NO_PHOTO = args.includes('--with-no-photo')
 
 const key = process.env.SUPABASE_SERVICE_KEY
 if (!DRY && !key) {
@@ -74,7 +76,8 @@ const toRow = (s, i) => ({
   sort_order: i,
   from_sheet: true,
 })
-const rows = sarees.map(toRow)
+// Only sarees with uploaded photos go to the database, so deleted photo-less sarees do not come back.
+const rows = sarees.map(toRow).filter(r => WITH_NO_PHOTO || r.images.length > 0)
 
 const sb = createClient(SUPABASE_URL, key || 'dry-run', { auth: { persistSession: false } })
 
@@ -94,6 +97,7 @@ const inSheet = new Set(rows.map(r => r.id))
 const toHide = NEW_ONLY ? [] : existing.filter(r => r.from_sheet && r.active && !inSheet.has(r.id)).map(r => r.id)
 
 const added = toWrite.filter(r => !have.has(r.id)).length
+if (!WITH_NO_PHOTO) console.log(`${sarees.length - rows.length} sarees without photos skipped (use --with-no-photo to include them)`)
 console.log(`${sarees.length} sarees in products.js · ${added} new · ${toWrite.length - added} updated · ${toHide.length} switched off (no longer in the sheet)`)
 if (DRY) { console.log('DRY RUN - nothing was changed.'); process.exit(0) }
 
