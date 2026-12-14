@@ -5,6 +5,7 @@ Vastrika Weaves — build the website catalogue from the client's Excel sheet.
   py tools/build_catalog.py                       (uses tools/source/Details_for_website.xlsx)
   py tools/build_catalog.py path/to/sheet.xlsx
   py tools/build_catalog.py --hide-unpriced       (publish only rows that have a price)
+  py tools/build_catalog.py --show-without-photos (also publish sarees that have no photo yet; default: hidden)
 
 Writes:
   assets/js/data/products.js    window.SAREES   (one entry per SKU)
@@ -20,6 +21,8 @@ import openpyxl
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 HIDE_UNPRICED = '--hide-unpriced' in sys.argv
+# Sarees without a real photo (uploaded to Supabase, or assets/img/products/<SKU>.jpg) are hidden unless this flag is given.
+PHOTOS_ONLY = '--show-without-photos' not in sys.argv
 SRC = pathlib.Path(args[0]) if args else ROOT / 'tools/source/Details_for_website.xlsx'
 _img = ROOT / 'tools/source/saree-images.json'   # written by upload-images.mjs: { SKU: [photo URLs] }
 SAREE_IMAGES = json.loads(_img.read_text(encoding='utf-8')) if _img.exists() else {}
@@ -259,6 +262,8 @@ for r in rows:
         p['images'] = SAREE_IMAGES[sku]; p['image'] = SAREE_IMAGES[sku][0]; p['photo'] = True
     if sold: p['active'] = False; p['soldOut'] = True
     elif sp is None and HIDE_UNPRICED: p['active'] = False
+    elif PHOTOS_ONLY and not (SAREE_IMAGES.get(sku) or (ROOT / f'assets/img/products/{sku}.jpg').exists()):
+        p['active'] = False; p['noPhoto'] = True
     products.append(p)
 
 # featured order: sarees with photos first, then sheet order
@@ -340,6 +345,7 @@ shared_unpriced = [p['sku'] for p in products if p['photo'] and p['price'] is No
 if shared_unpriced: out.append(f'- **All {len(shared_unpriced)} sarees that have photos / are marked “Shared for website” have no selling price** ({", ".join(shared_unpriced[:9])}). They will show “Price on request” until a price is entered.')
 fw = sum(1 for p in live if p['occasions'][:1] == ['Festive'])
 out.append(f'- **Occasion balance:** {fw} of {len(live)} sarees fall in *Festive* because most SKUs carry the FW code. Only rows with a code/number of their own can move to other collections — update the *Category* column in the sheet to rebalance.')
+out.append(f'- **Photos only:** {sum(1 for p in products if p.get("noPhoto"))} sarees have no photo yet and are hidden from the site (run with `--show-without-photos` to show them).')
 out.append(f'- **Prices:** {stats["unpriced"]} rows have no “Selling Price” — shown as *Price on request* with an enquire button (run with `--hide-unpriced` to hide them instead).')
 sample = [r for r in rows if r[11] and r[12]]
 if sample:

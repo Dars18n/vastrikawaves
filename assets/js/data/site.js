@@ -36,7 +36,7 @@ window.SITE = {
   // Sample (placeholder) saree cards, one per category, for client review:
   //   'selected' = also show a category's sample card after the real sarees when that exact category is ticked (always when it has no stock)
   //   'empty'    = only when a category has no stock yet      'off' = never
-  sampleCards: 'selected',
+  sampleCards: 'off',
   weaves: ['Silk', 'Cotton', 'Silk Blend', 'Chanderi', 'Georgette & Chiffon', 'Satin & Synthetic'],   // fabric master categories
   occasions: ['Everyday Wear', 'Office Edits', 'Wedding', 'Festive', 'Premium', 'Party', 'Heritage Handlooms', 'Bridal Couture'],
 };

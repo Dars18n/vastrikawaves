@@ -109,6 +109,11 @@ py tools/site_tools.py sitemap                               # after adding sare
 After editing any CSS/JS file, run `py tools/site_tools.py version 2` (any new value) so visitors get the new file despite the 1-year cache.
 `noindex` pages: cart, checkout, wishlist, order-confirmation, admin, 404.
 
+## Sarees in Supabase (database)
+The storefront reads the catalogue from the Supabase table `catalog` (photos in Storage bucket `sarees`), loaded by
+`assets/js/data/catalog-db.js`; `assets/js/data/products.js` is the offline fallback. Setup, adding sarees and photos:
+see **`docs/supabase-products.md`**. After rebuilding from the Excel sheet, run `node tools/sync-products.mjs` to push it to the database.
+
 ## Catalogue & categories (from the client's Excel sheet)
 
 The saree catalogue and every filter are generated from `tools/source/Details_for_website.xlsx` (sheets *Inventory* and *Categories*):

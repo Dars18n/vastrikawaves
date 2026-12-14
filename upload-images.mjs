@@ -145,7 +145,18 @@ if (!DRY) {
   writeFileSync(MANIFEST, JSON.stringify(merged, null, 2) + '\n')
   writeFileSync(PRODUCTS_JS, out.join('\n'))
 }
-console.log(`\n${DRY ? 'DRY RUN - nothing was changed. ' : ''}${uploaded} images, ${Object.keys(manifest).length} sarees, ${linked} linked in products.js${removed ? `, ${removed} old files removed` : ''}`)
+
+// Also put the photos on the saree's row in the Supabase "catalog" table (the website reads from there).
+// Sarees not in the table yet get their photos when you run  node tools/sync-products.mjs
+let dbLinked = 0
+if (!DRY) {
+  for (const [sku, urls] of Object.entries(manifest)) {
+    const { data, error } = await sb.from('catalog').update({ images: urls, image: urls[0], photo: true }).eq('sku', sku).select('id')
+    if (error) { console.warn(`Could not update the database for ${sku}: ${error.message}`); continue }
+    dbLinked += data.length
+  }
+}
+console.log(`\n${DRY ? 'DRY RUN - nothing was changed. ' : ''}${uploaded} images, ${Object.keys(manifest).length} sarees, ${linked} linked in products.js, ${dbLinked} updated in the database${removed ? `, ${removed} old files removed` : ''}`)
 if (unknown.length) console.warn(`\nFolders that match no saree (check the number, nothing uploaded): ${unknown.join(', ')}`)
 if (empty.length) console.warn(`Folders with no images: ${empty.join(', ')}`)
 if (failed.length) console.error(`\nFAILED uploads:\n  ${failed.join('\n  ')}`)

@@ -9,9 +9,12 @@
 
   VW.$ = (sel, root = document) => root.querySelector(sel);
   VW.$$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  // Catalog: admin edits (localStorage 'vw-products') override the static list in data/products.js.
+  // Catalog: the Supabase "catalog" table is the source of truth (loaded by data/catalog-db.js into window.SAREES).
+  // Only when the database could not be reached do the old local admin edits (localStorage 'vw-products')
+  // override the built-in list in data/products.js.
   // Each saree may carry: discount (%), active (false hides it), stock (number|null), images (extra photo URLs).
   VW.RAW_SAREES = () => {
+    if (window.VW_CATALOG_SOURCE && window.VW_CATALOG_SOURCE !== 'static') return window.SAREES || [];
     try { const v = JSON.parse(localStorage.getItem('vw-products')); if (Array.isArray(v)) return v; } catch { /* ignore */ }
     return window.SAREES || [];
   };

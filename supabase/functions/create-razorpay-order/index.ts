@@ -53,6 +53,7 @@ Deno.serve(async (req) => {
   for (const [id, qty] of [...qtyById].sort((a, b) => a[0].localeCompare(b[0]))) {
     const p = rows?.find((r) => r.id === id);
     if (!p || !p.active) return json({ error: "An item in your bag is no longer available." }, 409);
+    if (!(Number(p.price) > 0)) return json({ error: "One of your sarees is sold on enquiry only. Please contact us for its price." }, 409);
     const price = p.discount ? Math.round(p.price * (1 - p.discount / 100)) : p.price;
     items.push({ id, qty, price });
     subtotal += price * qty;

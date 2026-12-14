@@ -1,141 +1,137 @@
-# Catalogue report — generated 2026-12-09
+# Catalogue report — generated 2026-12-14
 
-Source: `Details_for_website.xlsx` · **306 sarees in the sheet** · **238 shown on the site** · 68 sold (hidden) · 144 shown as “Price on request” (no selling price in the sheet) · 9 with photos
+Source: `Details_for_website.xlsx` · **338 sarees in the sheet** · **8 shown on the site** · 68 sold (hidden) · 7 shown as “Price on request” (no selling price in the sheet) · 8 with photos
 
 ## Counts per category (sarees currently shown)
 
 ### Fabric
 | Master | Sub-category | Count |
 |---|---|---|
-| **Cotton** | | **99** |
-| | Cotton | 42 |
-| | Linen Cotton | 17 |
-| | Muga Cotton | 19 |
-| | Mull Cotton | 5 |
+| **Cotton** | | **2** |
+| | Cotton | 2 |
+| | Linen Cotton | 0 |
+| | Muga Cotton | 0 |
+| | Mull Cotton | 0 |
 | | Kolkata Cotton | 0 |
-| | Khadi Cotton | 5 |
-| | Linen | 2 |
-| | Kalyani Cotton | 8 |
-| | Tissue Cotton | 1 |
-| **Silk** | | **98** |
-| | Pure Silk | 11 |
-| | Soft Silk | 37 |
-| | Tissue Silk | 11 |
-| | Kora Silk | 4 |
-| | Kosa Silk | 1 |
-| | Kota Silk | 1 |
-| | Dola Silk | 1 |
+| | Khadi Cotton | 0 |
+| | Linen | 0 |
+| | Kalyani Cotton | 0 |
+| | Tissue Cotton | 0 |
+| **Silk** | | **5** |
+| | Pure Silk | 0 |
+| | Soft Silk | 1 |
+| | Tissue Silk | 0 |
+| | Kora Silk | 3 |
+| | Kosa Silk | 0 |
+| | Kota Silk | 0 |
+| | Dola Silk | 0 |
 | | Mashru Silk | 0 |
-| | Mysore Silk | 1 |
-| | Gajji Silk | 3 |
-| | Pashmina Silk | 3 |
-| | Mangalgiri Silk | 2 |
-| | Zula Silk | 4 |
-| | Viscous Silk | 2 |
-| | Khadi Silk | 3 |
-| | Other Silk | 14 |
-| **Chanderi** | | **4** |
-| | Chanderi | 1 |
-| | Chanderi Cotton | 3 |
-| **Georgette & Chiffon** | | **10** |
-| | Georgette | 4 |
-| | Chiffon | 1 |
-| | Chinon | 3 |
-| | Organza | 2 |
-| **Satin & Synthetic** | | **9** |
-| | Satin | 1 |
-| | Polyester | 8 |
-| **Silk Blend** | | **18** |
-| | Silk Cotton | 18 |
+| | Mysore Silk | 0 |
+| | Gajji Silk | 0 |
+| | Pashmina Silk | 0 |
+| | Mangalgiri Silk | 0 |
+| | Zula Silk | 0 |
+| | Viscous Silk | 0 |
+| | Khadi Silk | 1 |
+| | Other Silk | 0 |
+| **Chanderi** | | **0** |
+| | Chanderi | 0 |
+| | Chanderi Cotton | 0 |
+| **Georgette & Chiffon** | | **1** |
+| | Georgette | 0 |
+| | Chiffon | 0 |
+| | Chinon | 1 |
+| | Organza | 0 |
+| **Satin & Synthetic** | | **0** |
+| | Satin | 0 |
+| | Polyester | 0 |
+| **Silk Blend** | | **0** |
+| | Silk Cotton | 0 |
 
 ### Occasion collections (a saree can sit in several)
 | Collection | Count |
 |---|---|
-| Everyday Wear | 2 |
-| Office Edits | 45 |
-| Wedding | 15 |
-| Festive | 159 |
-| Premium | 11 |
-| Party | 20 |
-| Heritage Handlooms | 4 |
-| Bridal Couture | 4 |
+| Everyday Wear | 0 |
+| Office Edits | 4 |
+| Wedding | 1 |
+| Festive | 5 |
+| Premium | 3 |
+| Party | 4 |
+| Heritage Handlooms | 3 |
+| Bridal Couture | 1 |
 
 ### Occasion wear (Daily / Office / Festive / Wedding / Premium Heritage)
 | Group | Type | Count |
 |---|---|---|
 | **Daily Wear** | | |
-| | Mulmul Cotton | 5 |
-| | Printed Cotton | 24 |
-| | South Cotton | 17 |
+| | Mulmul Cotton | 0 |
+| | Printed Cotton | 1 |
+| | South Cotton | 1 |
 | **Office Wear** | | |
-| | Linen | 2 |
-| | Linen Cotton | 17 |
-| | Maheshwari | 9 |
+| | Linen | 0 |
+| | Linen Cotton | 0 |
+| | Maheshwari | 0 |
 | **Festive Wear** | | |
-| | Chanderi | 6 |
-| | Silk Blend | 18 |
-| | Tissue Sarees | 16 |
+| | Chanderi | 0 |
+| | Silk Blend | 0 |
+| | Tissue Sarees | 0 |
 | **Wedding Wear** | | |
-| | Banarasi | 15 |
-| | Paithani | 33 |
-| | Kanjivaram | 25 |
+| | Banarasi | 0 |
+| | Paithani | 1 |
+| | Kanjivaram | 0 |
 | **Premium Heritage** | | |
 | | Handloom Sarees | 3 |
-| | Pure Silk | 11 |
-| | Artisan Collections | 65 |
+| | Pure Silk | 0 |
+| | Artisan Collections | 4 |
 
 ### Colour
 | Colour | Count |
 |---|---|
-| Red | 23 |
-| Maroon | 13 |
-| Pink | 25 |
-| Peach | 2 |
-| Orange | 6 |
-| Yellow | 22 |
+| Red | 1 |
+| Maroon | 0 |
+| Pink | 0 |
+| Peach | 0 |
+| Orange | 2 |
+| Yellow | 0 |
 | Mustard | 0 |
-| Green | 33 |
-| Bottle Green | 1 |
+| Green | 0 |
+| Bottle Green | 0 |
 | Pista Green | 0 |
-| Peacock Green | 3 |
-| Blue | 23 |
-| Navy Blue | 8 |
-| Sky Blue | 3 |
-| Teal | 4 |
-| Purple | 12 |
-| Lavender | 10 |
-| Black | 17 |
-| White | 9 |
-| Cream | 7 |
-| Beige | 5 |
-| Golden | 1 |
+| Peacock Green | 0 |
+| Blue | 1 |
+| Navy Blue | 0 |
+| Sky Blue | 0 |
+| Teal | 0 |
+| Purple | 0 |
+| Lavender | 0 |
+| Black | 4 |
+| White | 0 |
+| Cream | 0 |
+| Beige | 0 |
+| Golden | 0 |
 | Silver | 0 |
-| Brown | 7 |
-| Grey | 4 |
+| Brown | 0 |
+| Grey | 0 |
 
 ### State (“Pride of …”)
 | State › craft | Count |
 |---|---|
-| Karnataka › Ilkal | 3 |
-| Karnataka › Mysore Silk | 1 |
-| Maharashtra › Jijamata | 2 |
-| Maharashtra › Paithani | 33 |
-| Tamil Nadu › Kanjivaram | 13 |
-| Telangana › Pochampally | 9 |
-| Uttar Pradesh › Kora Silk | 4 |
+| Maharashtra › Paithani | 1 |
+| Uttar Pradesh › Kora Silk | 3 |
 
 ## How occasions were assigned
 
-- sheet code: 139 sarees
-- SKU prefix: 151 sarees
+- sheet code: 138 sarees
+- sheet numbers: 21 sarees
+- SKU prefix: 176 sarees
 - derived from fabric: 3 sarees
-- sheet numbers: 13 sarees
 
 ## Things to check with the client
 
-- **All 9 sarees that have photos / are marked “Shared for website” have no selling price** (FW-PSSIL-RED-184, FW-SIL-ORN-192, FW-SIL-GRN-193, FW-KOSIL-ORN-197, FW-KOSIL-BLU-198, FW-KOSIL-RED-200, PW-SIL-ORG-300, PW-SIL-GRN-301, PW-SIL-WHT-302). They will show “Price on request” until a price is entered.
-- **Occasion balance:** 152 of 238 sarees fall in *Festive* because most SKUs carry the FW code. Only rows with a code/number of their own can move to other collections — update the *Category* column in the sheet to rebalance.
-- **Prices:** 180 rows have no “Selling Price” — shown as *Price on request* with an enquire button (run with `--hide-unpriced` to hide them instead).
+- **All 16 sarees that have photos / are marked “Shared for website” have no selling price** (FW-PSSIL-RED-184, FW-SIL-ORN-192, FW-SIL-GRN-193, FW-KOSIL-ORN-197, FW-KOSIL-BLU-198, FW-KOSIL-RED-200, FW-CT-BLK-228, FW-MULLCT-BLK-242, FW-CHIN-BLK-259). They will show “Price on request” until a price is entered.
+- **Occasion balance:** 0 of 8 sarees fall in *Festive* because most SKUs carry the FW code. Only rows with a code/number of their own can move to other collections — update the *Category* column in the sheet to rebalance.
+- **Photos only:** 262 sarees have no photo yet and are hidden from the site (run with `--show-without-photos` to show them).
+- **Prices:** 212 rows have no “Selling Price” — shown as *Price on request* with an enquire button (run with `--hide-unpriced` to hide them instead).
 - **Selling-price column is headed “200%” but is about 1.57× the cost price** (e.g. ₹1999 → ₹3144). The site uses the Selling Price column as written; the cost price is never published.
 - **“Speciality” column looks filled-down:** 20 rows say *Kanjivaram* on cotton/Paithani sarees. Those were ignored for the weave label (not used as a filter).
 - **Photos:** only sarees marked *Pictures = Done* have photos; name each file after the SKU (e.g. `assets/img/products/FW-KOSIL-ORN-197.jpg`). Until then a branded placeholder shows.
@@ -145,7 +141,7 @@ Source: `Details_for_website.xlsx` · **306 sarees in the sheet** · **238 shown
 - **Generic “Silk”** fabric is shown as *Other Silk* (not “Pure Silk”) so no purity is claimed without proof.
 - **Sample cards:** 75 placeholder cards (one per category) are in `window.SAMPLE_CARDS`. Setting `sampleCards` in `assets/js/data/site.js`: `selected` (default) = shown after the real sarees when that exact category is ticked, and always when it has no stock; `empty` = only when there is no stock; `off` = never. Switch to `empty` or `off` before launch.
 - **Occasion wear is derived from the sheet data** (fabric, craft and name keywords, e.g. Mull Cotton → Mulmul Cotton, Maheshwari in the name → Maheshwari). The client table says “Banasari”; the site shows *Banarasi*. Sarees that match none of the 15 types (about a quarter) simply do not appear under Occasion Wear.
-- **Categories the client listed but with 0 sarees right now** are hidden in the filters until stock arrives: Kolkata Cotton, Mashru Silk.
+- **Categories the client listed but with 0 sarees right now** are hidden in the filters until stock arrives: Linen Cotton, Muga Cotton, Mull Cotton, Kolkata Cotton, Khadi Cotton, Linen, Kalyani Cotton, Tissue Cotton, Pure Silk, Tissue Silk, Kosa Silk, Kota Silk, Dola Silk, Mashru Silk, Mysore Silk, Gajji Silk, Pashmina Silk, Mangalgiri Silk, Zula Silk, Viscous Silk, Other Silk, Chanderi, Chanderi Cotton, Georgette, Chiffon, Organza, Satin, Polyester, Silk Cotton.
 
 ### Colour mapped by judgement (please confirm) (16)
 - “Soft green” → Green
@@ -158,6 +154,15 @@ Source: `Details_for_website.xlsx` · **306 sarees in the sheet** · **238 shown
 - “Peacock blue” → Teal
 - “Parrot Green” → Green
 
-### Fabric guessed from SKU (cell empty/unknown) (2)
+### Fabric guessed from SKU (cell empty/unknown) (8)
 - FW-CT-BLU-080 “Elegant Fancy Modal Banasari Jari with Jhallar” → Cotton › Cotton
 - FW-SIL-YEL-274 “Ikat Pochampalli” → Silk › Other Silk
+- FW-CT-RED-307 “Kanchi cotton Checked” → Cotton › Cotton
+- PW-SATN-BLK-329 “Modal Satin Ajrakh Print” → Silk › Other Silk
+- PW-SATN-BLK-330 “Modal Satin Ajrakh Print” → Silk › Other Silk
+- PW-SATN-RED-331 “Modal Satin Ajrakh Print” → Silk › Other Silk
+- PW-SATN-BLU-332 “Modal Satin Ajrakh Print” → Silk › Other Silk
+- FW-KATSIL-BLK-334 “Semi Katan Silk Saree” → Silk › Other Silk
+
+### State category not recognised (1)
+- FW-KS-BLK-092: Pride of Gujarat Patola Weaving
