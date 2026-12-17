@@ -1,7 +1,7 @@
 # Vastrika Weaves — Storefront
 
 A multi-page static storefront for Vastrika Weaves (curated Indian sarees). No build step.
-Brand colours, fonts and type scale are unchanged from the original design (`assets/js/config/tailwind.config.js`).
+Colours follow the **Oxblood Noir** theme, sampled from the logo: near-black page `#0C0607`, cards `#140A0C`, oxblood glows `#420810` / `#6B1426`, Antique Gold `#C9A262`, Champagne text `#F4EBDD`, footer `#080405`. All tokens live in `assets/js/config/tailwind.config.js`; the glow/blend layer (gradient backgrounds, pill navbar, diamond dividers) is at the bottom of `assets/css/styles.css`. Fonts and type scale are unchanged.
 
 ## Run it
 Use a tiny local server (recommended, so links like `pages/product.html?id=vw-01` behave like a real site):
@@ -35,7 +35,7 @@ vastrika-weaves/
 └── assets/
     ├── css/styles.css            Small extras on top of Tailwind (chips, drawers, placeholders)
     ├── js/
-    │   ├── config/tailwind.config.js   Brand colours, fonts, type scale (unchanged)
+    │   ├── config/tailwind.config.js   Brand palette, fonts, type scale
     │   ├── data/products.js            Saree catalog — edit here to add/re-price sarees
     │   ├── data/site.js                Contact details, social links, nav, shipping settings
     │   ├── core/store.js               Wishlist, bag, storage, toast, image placeholders, product card
@@ -108,3 +108,26 @@ py tools/site_tools.py sitemap                               # after adding sare
 ```
 After editing any CSS/JS file, run `py tools/site_tools.py version 2` (any new value) so visitors get the new file despite the 1-year cache.
 `noindex` pages: cart, checkout, wishlist, order-confirmation, admin, 404.
+
+## Sarees in Supabase (database)
+The storefront reads the catalogue from the Supabase table `catalog` (photos in Storage bucket `sarees`), loaded by
+`assets/js/data/catalog-db.js`; `assets/js/data/products.js` is the offline fallback. Setup, adding sarees and photos:
+see **`docs/supabase-products.md`**. After rebuilding from the Excel sheet, run `node tools/sync-products.mjs` to push it to the database.
+
+## Catalogue & categories (from the client's Excel sheet)
+
+The saree catalogue and every filter are generated from `tools/source/Details_for_website.xlsx` (sheets *Inventory* and *Categories*):
+
+```
+pip install openpyxl
+py tools/build_catalog.py                 # rebuilds products.js, taxonomy.js, the Collections page and docs/catalog-report.md
+py tools/build_catalog.py --hide-unpriced # same, but hides sarees that have no Selling Price
+py tools/site_tools.py sitemap            # refresh sitemap.xml afterwards
+```
+
+- **Filters** (each its own section on the shop page; masters open as dropdowns): *Collection* (the 8 Vastrika collections), *Occasion Wear* (Daily / Office / Festive / Wedding / Premium Heritage → their types), *Fabric* (Cotton → Linen Cotton, Muga Cotton, Mull Cotton, Khadi Cotton …; Silk → Pure Silk, Soft Silk, Kora Silk …), *Colour*, *Shop by State*, plus price and sort. The groupings and spelling clean-up are the tables at the top of `tools/build_catalog.py`.
+- **Sample cards:** every category has a placeholder card (`window.SAMPLE_CARDS`). Control with `sampleCards` in `assets/js/data/site.js` (`selected` / `empty` / `off`).
+- **Occasion** = the eight Vastrika collections on the Categories sheet. **Colour** = the client's colour list. **Shop by State** = the “Pride of …” categories. **Price** bands are in the same script.
+- Sarees with no *Selling Price* show **Price on request** with a WhatsApp enquiry button and cannot be added to the bag. Sold sarees are hidden.
+- Photos: save each as `assets/img/products/<SKU>.jpg` (e.g. `FW-KOSIL-ORN-197.jpg`).
+- `docs/catalog-report.md` lists counts per category and every data problem to confirm with the client.
