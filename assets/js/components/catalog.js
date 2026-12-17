@@ -148,7 +148,8 @@
     function flatHTML(f, items, title) {
       const rows = items.map(o => {
         const name = o.name, c = cnt(f, name), on = st[f].has(name), none = tot(f, name) === 0;
-        return `<div class="vw-row ${c === 0 && !on && !none ? 'is-empty' : ''}"><label class="vw-check"><input type="checkbox" data-facet="${f}" data-master="${esc(name)}" ${on ? 'checked' : ''}><span>${esc(o.title || name)}</span></label>${none ? '' : `<span class="vw-count">${c}</span>`}</div>`;
+        const text = (o.title || name).replace(/\bVastrika\b\s*/i, '');
+        return `<div class="vw-row ${c === 0 && !on && !none ? 'is-empty' : ''}"><label class="vw-check"><input type="checkbox" data-facet="${f}" data-master="${esc(name)}" ${on ? 'checked' : ''}><span>${esc(text)}</span></label>${none ? '' : `<span class="vw-count">${c}</span>`}</div>`;
       }).join('');
       return group(title, f, rows, st[f].size);
     }
@@ -158,10 +159,10 @@
         const n = cnt('colour', c.name), on = st.colour.has(c.name);
         return `<button type="button" class="vw-swatch ${n === 0 && !on ? 'is-empty' : ''}" data-facet="colour" data-value="${esc(c.name)}" aria-pressed="${on}" title="${esc(c.name)} (${n})"><span class="vw-dot" style="background:${c.hex}"></span><span class="vw-sw-name">${esc(c.name)}</span>${t === 0 ? '' : `<span class="vw-count">${n}</span>`}</button>`;
       }).join('');
-      return group('Colour', 'colour', `<div class="vw-swatches">${rows}</div>`, st.colour.size);
+      return group('Colour', 'colour', `<div class="vw-swatches">${rows}</div>`, st.colour.size, false);
     }
-    function group(title, f, body, n) {
-      return `<details class="vw-group" data-group="${f}" open><summary><span>${title}</span>${n ? `<span class="vw-badge">${n}</span>` : ''}${CHEV}</summary><div class="vw-body">${body}</div></details>`;
+    function group(title, f, body, n, initiallyOpen = true) {
+      return `<details class="vw-group" data-group="${f}" ${initiallyOpen ? 'open' : ''}><summary><span>${title}</span>${n ? `<span class="vw-badge">${n}</span>` : ''}${CHEV}</summary><div class="vw-body">${body}</div></details>`;
     }
     const openState = {};
     function renderPanel() {
@@ -169,7 +170,7 @@
       $$('details.vw-group', panel).forEach(d => (openState[d.dataset.group] = d.open));
       const html = flatHTML('occasion', TAX.occasions, 'Collection') + treeHTML('wear', TAX.wear, 'Occasion Wear') + treeHTML('fabric', TAX.fabric, 'Fabric') + colourHTML() + treeHTML('state', TAX.states, 'Shop by State');
       panel.innerHTML = html;
-      $$('details.vw-group', panel).forEach(d => { if (openState[d.dataset.group] === false) d.open = false; });
+      $$('details.vw-group', panel).forEach(d => { if (openState[d.dataset.group] !== undefined) d.open = openState[d.dataset.group]; });
       $$('input[data-indeterminate]', panel).forEach(i => (i.indeterminate = true));
     }
     function renderChips() {
