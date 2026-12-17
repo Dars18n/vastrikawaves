@@ -72,7 +72,7 @@
   function footerHTML() {
     const a = 'font-body text-body-sm text-light-on-surface-variant hover:text-light-primary';
     const care = [['Silk Care Guide', 'pages/silk-care.html'], ['Shipping & Returns', 'pages/shipping-returns.html'], ['Book Video Styling', 'pages/styling.html'], ['FAQs', 'pages/faq.html'], ['Contact Us', 'pages/contact.html']];
-    const company = [['Our Story', 'pages/about.html'], ['Our Weavers', 'pages/weavers.html'], ['Privacy Policy', 'pages/privacy.html'], ['Terms of Service', 'pages/terms.html']];
+    const company = [['Our Story', 'pages/about.html'], ['Privacy Policy', 'pages/privacy.html'], ['Terms of Service', 'pages/terms.html']];
     return `
     <footer class="border-t border-brand-gold bg-brand-charcoal py-gutter-xl">
       <div class="mx-auto max-w-7xl px-gutter-md lg:px-gutter-xl">

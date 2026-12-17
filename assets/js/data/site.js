@@ -29,7 +29,6 @@ window.SITE = {
     { label: 'Collections', href: 'pages/collections.html', key: 'collections' },
     { label: 'Silk', href: 'pages/shop.html?fabric=Silk', key: 'silks' },
     { label: 'Cotton', href: 'pages/shop.html?fabric=Cotton', key: 'handloom' },
-    { label: 'Weavers', href: 'pages/weavers.html', key: 'weavers' },
     { label: 'Our Story', href: 'pages/about.html', key: 'about' },
   ],
   // Category lists below mirror window.TAXONOMY (generated from the client's sheet by tools/build_catalog.py).

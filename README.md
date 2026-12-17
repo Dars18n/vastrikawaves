@@ -26,7 +26,7 @@ vastrika-weaves/
 │   ├── checkout.html             Delivery details + payment choice
 │   ├── order-confirmation.html   Order receipt
 │   ├── wishlist.html             Saved sarees
-│   ├── about.html  weavers.html  Brand story, weaving clusters
+│   ├── about.html                  Brand story
 │   ├── silk-care.html  shipping-returns.html  faq.html   Customer care
 │   ├── styling.html              Book a video styling call
 │   ├── contact.html              Contact form + details
@@ -44,7 +44,7 @@ vastrika-weaves/
     │   └── pages/                      One small script per page
     └── img/
         ├── logo.png
-        └── products/ hero/ occasions/ weavers/ about/     ← put photos here
+        └── products/ hero/ occasions/ about/               ← put photos here
 ```
 
 ## Admin panel
@@ -69,7 +69,6 @@ those APIs are connected (Shiprocket just sets a local flag).
   - `assets/img/hero/hero-main.jpg`
   - `assets/img/occasions/bridal.jpg`, `festive.jpg`, `handloom.jpg`, `contemporary.jpg`
   - `assets/img/occasions/weave-banarasi.jpg`, `weave-kanjivaram.jpg`, `weave-chanderi.jpg`, `weave-organza.jpg`, `weave-linen.jpg`
-  - `assets/img/weavers/varanasi.jpg`, `kanchipuram.jpg`, `chanderi.jpg`, `bhagalpur.jpg`, `kolkata.jpg`
   - `assets/img/about/founder.jpg`, `loom-hands.jpg`
 - **Missing information:** shown as dashed gold `[Add …]` tags — contact details, founder story,
   weaver names, customer reviews, certificate numbers, courier/refund details, legal entity, etc.
