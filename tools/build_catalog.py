@@ -173,11 +173,11 @@ rows = [list(r[:17]) + [None] * (17 - len(r[:17])) for r in ws.iter_rows(min_row
 # Their "Price" column is the COST price (same as the main sheet's "Price"), so it is never shown on the site.
 UPD_COLS = {'sn': 0, 'sku': 1, 'saree name': 2, 'speciality': 3, 'category( ow/fw/pw/pc/ww )': 4,
             'category based on occasion': 5, 'state category': 6, 'category based on fabric': 7, 'colour': 8,
-            'contrast border (yes/no)': 9, 'machine made /handloom': 10, 'machine made /handmade': 10, 'price': 11,
+            'contrast border (yes/no)': 9, 'machine made /handloom': 10, 'machine made /handmade': 10, 'price': 11, 'price (inr)': 11,
             'selling price 200%': 12, 'selling price': 12, 'status': 13, 'pictures': 14, 'shared for website': 15,
             'saree description': 16}
 BLOUSE = {}   # SKU -> 'with' / 'without' blouse piece
-UPDATE_MARKUP = 1.575   # selling price = cost x this, for update-sheet sarees with no selling price (same ratio as the main sheet)
+UPDATE_MARKUP = 1.0   # update-sheet prices are used as written, with no markup
 by_sku = {clean(r[1]): r for r in rows}
 UPDATE_FILES = sorted((ROOT / 'tools/source/updates').glob('*.xlsx'))
 for uf in UPDATE_FILES:
@@ -196,9 +196,16 @@ for uf in UPDATE_FILES:
             for h, v in cell.items():
                 if h in UPD_COLS and v not in (None, ''): row[UPD_COLS[h]] = v
             if clean(cell.get('with/without blouse piece')): BLOUSE[sku_u] = clean(cell['with/without blouse piece']).lower()
-            # No selling price yet: use the main sheet's markup on the cost price (Darshan's choice, Dec 2026).
+            # Price (INR) in the combined inventory is the exact website price.
+            if cell.get('price (inr)') not in (None, ''):
+                try:
+                    row[12] = round(float(row[11]))
+                    stats['update_priced_from_sheet'] += 1
+                except (TypeError, ValueError):
+                    pass
+            # If an update sheet has no separate selling-price column, use its Price unchanged.
             if row[12] in (None, '') and row[11] not in (None, ''):
-                try: row[12] = round(float(row[11]) * UPDATE_MARKUP); stats['update_marked_up'] += 1
+                try: row[12] = round(float(row[11]) * UPDATE_MARKUP); stats['update_priced_from_sheet'] += 1
                 except (TypeError, ValueError): pass
 
 for r in rows:
@@ -379,7 +386,7 @@ shared_unpriced = [p['sku'] for p in products if p['photo'] and p['price'] is No
 if shared_unpriced: out.append(f'- **All {len(shared_unpriced)} sarees that have photos / are marked “Shared for website” have no selling price** ({", ".join(shared_unpriced[:9])}). They will show “Price on request” until a price is entered.')
 fw = sum(1 for p in live if p['occasions'][:1] == ['Festive'])
 out.append(f'- **Occasion balance:** {fw} of {len(live)} sarees fall in *Festive* because most SKUs carry the FW code. Only rows with a code/number of their own can move to other collections — update the *Category* column in the sheet to rebalance.')
-out.append(f'- **Update sheets:** {len(UPDATE_FILES)} file(s) in tools/source/updates — {stats["update_changed"]} sarees updated, {stats["update_added"]} added; {stats["update_marked_up"]} priced at cost × {UPDATE_MARKUP}. Their “Price” column is the cost price and is not shown.')
+out.append(f'- **Update sheets:** {len(UPDATE_FILES)} file(s) in tools/source/updates ? {stats["update_changed"]} sarees updated, {stats["update_added"]} added; {stats["update_priced_from_sheet"]} prices copied directly from the sheet.')
 out.append(f'- **Photos only:** {sum(1 for p in products if p.get("noPhoto"))} sarees have no photo yet and are hidden from the site (run with `--show-without-photos` to show them).')
 out.append(f'- **Prices:** {stats["unpriced"]} rows have no “Selling Price” — shown as *Price on request* with an enquire button (run with `--hide-unpriced` to hide them instead).')
 sample = [r for r in rows if r[11] and r[12]]

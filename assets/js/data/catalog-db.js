@@ -50,7 +50,12 @@
 
   const use = (rows, source) => {
     if (rows && rows.length) {
-      window.SAREES = rows.map(toSaree);
+      const sheetPrices = new Map((window.SAREES || []).filter(s => s && s.id && s.price != null).map(s => [s.id, s.price]));
+      window.SAREES = rows.map(row => {
+        const saree = toSaree(row);
+        if (sheetPrices.has(saree.id)) saree.price = sheetPrices.get(saree.id);
+        return saree;
+      });
       window.VW_CATALOG_SOURCE = source;       // 'supabase' | 'cache' | 'cache-old'; stays 'static' otherwise
     }
   };
