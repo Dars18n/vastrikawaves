@@ -1,25 +1,25 @@
-# Catalogue report — generated 2026-12-17
+# Catalogue report — generated 2026-12-18
 
-Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown on the site** · 69 sold (hidden) · 6 shown as “Price on request” (no selling price in the sheet) · 26 with photos
+Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **27 shown on the site** · 69 sold (hidden) · 6 shown as “Price on request” (no selling price in the sheet) · 27 with photos
 
 ## Counts per category (sarees currently shown)
 
 ### Fabric
 | Master | Sub-category | Count |
 |---|---|---|
-| **Cotton** | | **9** |
+| **Cotton** | | **10** |
 | | Cotton | 4 |
 | | Linen Cotton | 2 |
 | | Muga Cotton | 0 |
 | | Mull Cotton | 3 |
 | | Kolkata Cotton | 0 |
-| | Khadi Cotton | 0 |
+| | Khadi Cotton | 1 |
 | | Linen | 0 |
 | | Kalyani Cotton | 0 |
 | | Tissue Cotton | 0 |
 | **Silk** | | **16** |
 | | Pure Silk | 2 |
-| | Soft Silk | 2 |
+| | Soft Silk | 9 |
 | | Tissue Silk | 0 |
 | | Kora Silk | 3 |
 | | Kosa Silk | 0 |
@@ -33,7 +33,7 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown 
 | | Zula Silk | 0 |
 | | Viscous Silk | 0 |
 | | Khadi Silk | 1 |
-| | Other Silk | 7 |
+| | Other Silk | 0 |
 | **Chanderi** | | **0** |
 | | Chanderi | 0 |
 | | Chanderi Cotton | 0 |
@@ -52,11 +52,11 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown 
 | Collection | Count |
 |---|---|
 | Everyday Wear | 0 |
-| Office Edits | 11 |
+| Office Edits | 13 |
 | Wedding | 1 |
-| Festive | 18 |
+| Festive | 21 |
 | Premium | 5 |
-| Party | 8 |
+| Party | 9 |
 | Heritage Handlooms | 3 |
 | Bridal Couture | 3 |
 
@@ -104,7 +104,7 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown 
 | Teal | 0 |
 | Purple | 0 |
 | Lavender | 0 |
-| Black | 20 |
+| Black | 21 |
 | White | 1 |
 | Cream | 0 |
 | Beige | 0 |
@@ -121,17 +121,17 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown 
 
 ## How occasions were assigned
 
-- sheet code: 138 sarees
-- sheet numbers: 21 sarees
-- SKU prefix: 184 sarees
+- sheet code: 136 sarees
+- sheet numbers: 33 sarees
+- SKU prefix: 174 sarees
 - derived from fabric: 3 sarees
 
 ## Things to check with the client
 
 - **All 9 sarees that have photos / are marked “Shared for website” have no selling price** (FW-PSSIL-RED-184, FW-SIL-ORN-192, FW-SIL-GRN-193, FW-KOSIL-ORN-197, FW-KOSIL-BLU-198, FW-KOSIL-RED-200, PW-SIL-ORG-300, PW-SIL-GRN-301, PW-SIL-WHT-302). They will show “Price on request” until a price is entered.
-- **Occasion balance:** 9 of 26 sarees fall in *Festive* because most SKUs carry the FW code. Only rows with a code/number of their own can move to other collections — update the *Category* column in the sheet to rebalance.
-- **Update sheets:** 1 file(s) in tools/source/updates — 33 sarees updated, 8 added; 41 priced at cost × 1.0. Their “Price” column is the cost price and is not shown.
-- **Photos only:** 251 sarees have no photo yet and are hidden from the site (run with `--show-without-photos` to show them).
+- **Occasion balance:** 8 of 27 sarees fall in *Festive* because most SKUs carry the FW code. Only rows with a code/number of their own can move to other collections — update the *Category* column in the sheet to rebalance.
+- **Update sheets:** 2 file(s) in tools/source/updates — 46 sarees updated, 8 added; 41 priced at cost × 1.0. Their “Price” column is the cost price and is not shown.
+- **Photos only:** 250 sarees have no photo yet and are hidden from the site (run with `--show-without-photos` to show them).
 - **Prices:** 189 rows have no “Selling Price” — shown as *Price on request* with an enquire button (run with `--hide-unpriced` to hide them instead).
 - **Selling-price column is headed “200%” but is about 1.54× the cost price** (e.g. ₹1999 → ₹3144). The site uses the Selling Price column as written; the cost price is never published.
 - **“Speciality” column looks filled-down:** 20 rows say *Kanjivaram* on cotton/Paithani sarees. Those were ignored for the weave label (not used as a filter).
@@ -142,7 +142,7 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown 
 - **Generic “Silk”** fabric is shown as *Other Silk* (not “Pure Silk”) so no purity is claimed without proof.
 - **Sample cards:** 75 placeholder cards (one per category) are in `window.SAMPLE_CARDS`. Setting `sampleCards` in `assets/js/data/site.js`: `selected` (default) = shown after the real sarees when that exact category is ticked, and always when it has no stock; `empty` = only when there is no stock; `off` = never. Switch to `empty` or `off` before launch.
 - **Occasion wear is derived from the sheet data** (fabric, craft and name keywords, e.g. Mull Cotton → Mulmul Cotton, Maheshwari in the name → Maheshwari). The client table says “Banasari”; the site shows *Banarasi*. Sarees that match none of the 15 types (about a quarter) simply do not appear under Occasion Wear.
-- **Categories the client listed but with 0 sarees right now** are hidden in the filters until stock arrives: Muga Cotton, Kolkata Cotton, Khadi Cotton, Linen, Kalyani Cotton, Tissue Cotton, Tissue Silk, Kosa Silk, Kota Silk, Mashru Silk, Mysore Silk, Gajji Silk, Pashmina Silk, Mangalgiri Silk, Zula Silk, Viscous Silk, Chanderi, Chanderi Cotton, Georgette, Chiffon, Organza, Satin, Polyester, Silk Cotton.
+- **Categories the client listed but with 0 sarees right now** are hidden in the filters until stock arrives: Muga Cotton, Kolkata Cotton, Linen, Kalyani Cotton, Tissue Cotton, Tissue Silk, Kosa Silk, Kota Silk, Mashru Silk, Mysore Silk, Gajji Silk, Pashmina Silk, Mangalgiri Silk, Zula Silk, Viscous Silk, Other Silk, Chanderi, Chanderi Cotton, Georgette, Chiffon, Organza, Satin, Polyester, Silk Cotton.
 
 ### Colour mapped by judgement (please confirm) (16)
 - “Soft green” → Green
@@ -155,7 +155,7 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown 
 - “Peacock blue” → Teal
 - “Parrot Green” → Green
 
-### Fabric guessed from SKU (cell empty/unknown) (16)
+### Fabric guessed from SKU (cell empty/unknown) (9)
 - FW-CT-BLU-080 “Elegant Fancy Modal Banasari Jari with Jhallar” → Cotton › Cotton
 - FW-SIL-YEL-274 “Ikat Pochampalli” → Silk › Other Silk
 - FW-CT-RED-307 “Kanchi cotton Checked” → Cotton › Cotton
@@ -164,13 +164,6 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **26 shown 
 - PW-SATN-RED-331 “Modal Satin Ajrakh Print” → Silk › Other Silk
 - PW-SATN-BLU-332 “Modal Satin Ajrakh Print” → Silk › Other Silk
 - FW-KATSIL-BLK-334 “Semi Katan Silk Saree” → Silk › Other Silk
-- FW-SIL-BLK-340 “Narayanpeth Pink Border” → Silk › Other Silk
-- FW-SIL-BLK-341 “Narayanpeth Red Border” → Silk › Other Silk
-- FW-SIL-BLK-342 “Narayanpeth Blue Border” → Silk › Other Silk
-- FW-SIL-BLK-343 “Maharani Kadiyal Paithani” → Silk › Other Silk
-- FW-SIL-BLK-344 “Temple border Paithani” → Silk › Other Silk
-- FW-SIL-BLK-345 “Traditional Border Paithani Red border” → Silk › Other Silk
-- FW-SIL-BLK-346 “Traditional Border Paithani Black border” → Silk › Other Silk
 - FW-DYBLSIL-BLK-347 “Banarasi Warm Dybal Silk Saree” → Silk › Other Silk
 
 ### State category not recognised (1)

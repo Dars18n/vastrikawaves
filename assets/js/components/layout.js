@@ -14,8 +14,8 @@
     return `
     <div class="bg-brand-maroon text-light-on-surface px-gutter-md lg:px-gutter-xl py-gutter-sm text-center">
       <p class="font-label text-label-sm sm:text-label-md tracking-wide">
-        <span class="hidden sm:inline">Complimentary Pan-India Shipping · Silk Mark Certified Handlooms · Handpicked with Love</span>
-        <span class="sm:hidden">Free Pan-India Shipping · Silk Mark Certified</span>
+        <span class="hidden sm:inline">Complimentary Pan-India Shipping · Handpicked with Love</span>
+        <span class="sm:hidden">Free Pan-India Shipping</span>
       </p>
     </div>
     <header class="vw-header sticky top-0 z-30 px-gutter-sm lg:px-gutter-xl pt-gutter-sm lg:pt-gutter-md">

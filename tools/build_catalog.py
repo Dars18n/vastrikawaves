@@ -412,7 +412,18 @@ print(f'{len(products)} sarees · {len(live)} live · {stats["unpriced"]} unpric
 from urllib.parse import quote_plus
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;')
 CARD = 'group flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md transition-colors duration-state-change hover:border-brand-gold'
-OCC_IMG = {'Wedding': 'bridal.jpg', 'Festive': 'festive.jpg', 'Heritage Handlooms': 'handloom.jpg', 'Party': 'contemporary.jpg'}
+OCCASION_FEATURED_IMAGE_OVERRIDES = {
+    'Everyday Wear': ('../assets/img/occasions/everyday-wear.png', 'Model wearing a blue floral saree'),
+}
+OCCASION_FEATURED_SKUS = {
+    'Office Edits': 'OW-KHCT-BLK-311',
+    'Wedding': 'FW-SIL-ORN-192',
+    'Festive': 'FW-SIL-BLK-341',
+    'Premium': 'PW-SIL-WHT-302',
+    'Party': 'FW-MUCT-BLK-322',
+    'Heritage Handlooms': 'FW-KOSIL-BLU-198',
+    'Bridal Couture': 'PW-SIL-GRN-301',
+}
 cnt_f = collections.Counter(); cnt_o = collections.Counter(); cnt_c = collections.Counter(); cnt_s = collections.Counter()
 for p in live:
     cnt_f[p['fabricMaster']] += 1; cnt_f[p['fabricMaster'] + '|' + p['fabricSub']] += 1
@@ -426,7 +437,17 @@ def plural(n): return f'{n} saree' + ('' if n == 1 else 's')
 
 occ_cards = ''
 for _, n, title, blurb in OCCASIONS:
-    img = (f'<div class="overflow-hidden rounded-sm bg-light-surface-container"><img src="../assets/img/occasions/{OCC_IMG[n]}" alt="{esc(n)} sarees" loading="lazy" class="img-fallback h-40 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105"></div>' if n in OCC_IMG else '')
+    image_override = OCCASION_FEATURED_IMAGE_OVERRIDES.get(n)
+    if image_override:
+        image_src, image_alt = image_override
+    else:
+        preferred_sku = OCCASION_FEATURED_SKUS.get(n)
+        first_saree = next((p for p in live if p['id'] == preferred_sku and n in p['occasions'] and p.get('image')), None)
+        if first_saree is None:
+            first_saree = next((p for p in live if n in p['occasions'] and p.get('image')), None)
+        image_src = first_saree['image'] if first_saree else ''
+        image_alt = esc(first_saree['name']) if first_saree else ''
+    img = (f'<div class="overflow-hidden rounded-sm bg-light-surface-container"><img src="{image_src}" alt="{image_alt}" loading="lazy" class="img-fallback h-40 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105"></div>' if image_src else '')
     occ_cards += (f'<a href="../pages/shop.html?occasion={quote_plus(n)}" class="{CARD}">{img}<div class="flex flex-col gap-gutter-xs">'
                   f'<span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">{plural(cnt_o[n])}</span>'
                   f'<h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">{esc(n)}</h3>'
