@@ -295,7 +295,10 @@ for r in rows:
         'price': sp, 'badge': None,
         'description': description, 'features': features,
         'image': f'assets/img/products/{sku}.jpg',
-        'length': '5.5 m saree without blouse piece' if BLOUSE.get(sku) == 'without' else '5.5 m saree with blouse piece', 'care': 'Dry clean recommended',
+        # "Without" in the blouse column, or the client's own text saying "Without Blouse", both mean no blouse piece.
+        'length': '5.5 m saree without blouse piece'
+                  if BLOUSE.get(sku) == 'without' or re.search(r'\bwithout\s+blouse', ' '.join([description, *features]), re.I)
+                  else '5.5 m saree with blouse piece', 'care': 'Dry clean recommended',
         'stock': 0 if sold else 1, 'gallery': 0,
         'madeBy': made_txt or None, 'contrastBorder': {'yes': True, 'no': False}.get(clean(contrast).lower()),
         'photo': has_photo, 'sn': sn,
