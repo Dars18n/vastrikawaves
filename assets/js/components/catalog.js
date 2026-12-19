@@ -145,14 +145,6 @@
       }).join('');
       return group(title, f, rows, st[f].size);
     }
-    function flatHTML(f, items, title) {
-      const rows = items.map(o => {
-        const name = o.name, c = cnt(f, name), on = st[f].has(name), none = tot(f, name) === 0;
-        const text = (o.title || name).replace(/\bVastrika\b\s*/i, '');
-        return `<div class="vw-row ${c === 0 && !on && !none ? 'is-empty' : ''}"><label class="vw-check"><input type="checkbox" data-facet="${f}" data-master="${esc(name)}" ${on ? 'checked' : ''}><span>${esc(text)}</span></label>${none ? '' : `<span class="vw-count">${c}</span>`}</div>`;
-      }).join('');
-      return group(title, f, rows, st[f].size);
-    }
     function colourHTML() {
       const rows = TAX.colours.map(c => {
         const t = tot('colour', c.name);
@@ -168,7 +160,8 @@
     function renderPanel() {
       if (!panel) return;
       $$('details.vw-group', panel).forEach(d => (openState[d.dataset.group] = d.open));
-      const html = flatHTML('occasion', TAX.occasions, 'Collection') + treeHTML('wear', TAX.wear, 'Occasion Wear') + treeHTML('fabric', TAX.fabric, 'Fabric') + colourHTML() + treeHTML('state', TAX.states, 'Shop by State');
+      // No "Collection" group in the panel: collections are still filtered via ?occasion= links (and show as a removable chip).
+      const html = treeHTML('wear', TAX.wear, 'Occasion Wear') + treeHTML('fabric', TAX.fabric, 'Fabric') + colourHTML() + treeHTML('state', TAX.states, 'Shop by State');
       panel.innerHTML = html;
       $$('details.vw-group', panel).forEach(d => { if (openState[d.dataset.group] !== undefined) d.open = openState[d.dataset.group]; });
       $$('input[data-indeterminate]', panel).forEach(i => (i.indeterminate = true));
