@@ -29,6 +29,7 @@
   // Sarees without a price in the sheet are shown as "Price on request" and sold by enquiry, never added to the bag.
   VW.hasPrice = s => !!s && s.price !== null && s.price !== undefined && Number(s.price) > 0;
   VW.priceText = s => (VW.hasPrice(s) ? VW.formatINR(s.price) : 'Price on request');
+  VW.FALL_PICO_CHARGE = 100;
   VW.enquiryURL = s => {
     const num = String(((window.SITE || {}).contact || {}).whatsapp || '').replace(/\D/g, '');
     const msg = `Hi Vastrika Weaves, I'd like to know the price and availability of ${s.name} (SKU ${s.sku || s.id}).`;
@@ -48,15 +49,21 @@
   VW.onChange = fn => listeners.push(fn);
   const emit = () => listeners.forEach(fn => fn());
 
-  // ---------- Wishlist + bag (bag keeps { id, qty } only so catalog edits always apply) ----------
+  // ---------- Wishlist + bag (items keep their saree id, quantity, and finishing choice) ----------
   let wishlist = new Set(VW.store.get('vw-wishlist', []).filter(VW.byId));
-  let bag = VW.store.get('vw-bag', []).filter(i => VW.byId(i.id) && VW.hasPrice(VW.byId(i.id)) && i.qty > 0);
+  let bag = VW.store.get('vw-bag', [])
+    .filter(i => VW.byId(i.id) && VW.hasPrice(VW.byId(i.id)) && i.qty > 0)
+    .map(i => ({ ...i, fallPico: i.fallPico === true }));
 
   VW.wishlist = { has: id => wishlist.has(id), ids: () => [...wishlist], size: () => wishlist.size };
   VW.bag = {
-    items: () => bag.map(i => ({ ...i, saree: VW.byId(i.id) })),
+    items: () => bag.map(i => ({
+      ...i,
+      unitPrice: VW.byId(i.id).price + (i.fallPico ? VW.FALL_PICO_CHARGE : 0),
+      saree: VW.byId(i.id),
+    })),
     count: () => bag.reduce((n, i) => n + i.qty, 0),
-    total: () => bag.reduce((n, i) => n + VW.byId(i.id).price * i.qty, 0),
+    total: () => bag.reduce((n, i) => n + (VW.byId(i.id).price + (i.fallPico ? VW.FALL_PICO_CHARGE : 0)) * i.qty, 0),
     isEmpty: () => bag.length === 0,
   };
 
@@ -106,7 +113,10 @@
     let rec = carts.find(c => c.sid === sid && c.status !== 'converted');
     if (!rec) { rec = { sid, status: 'active' }; carts.push(rec); }
     Object.assign(rec, contact, {
-      items: VW.bag.items().map(i => ({ id: i.id, name: i.saree.name, qty: i.qty, price: i.saree.price, image: i.saree.image })),
+      items: VW.bag.items().map(i => ({
+        id: i.id, name: i.saree.name, qty: i.qty, price: i.unitPrice, basePrice: i.saree.price, image: i.saree.image,
+        fallPico: i.fallPico, fallPicoCharge: i.fallPico ? VW.FALL_PICO_CHARGE : 0,
+      })),
       total: VW.totals().total, lastActive: new Date().toISOString(),
     });
     VW.store.set('vw-carts', carts);
@@ -125,26 +135,37 @@
     VW.store.set('vw-wishlist', [...wishlist]);
     emit();
   };
-  VW.addToBag = (id, qty = 1) => {
+  VW.addToBag = (id, qty = 1, fallPico = false) => {
     const s = VW.byId(id);
     if (!s) return;
     if (!VW.inStock(s)) { VW.toast(`${s.name} is out of stock`); return; }
     if (!VW.hasPrice(s)) { VW.toast('Price on request — please message us on WhatsApp'); return; }
-    const found = bag.find(i => i.id === id);
-    if (found) found.qty += qty; else bag.push({ id, qty });
+    fallPico = fallPico === true;
+    const found = bag.find(i => i.id === id && i.fallPico === fallPico);
+    if (found) found.qty += qty; else bag.push({ id, qty, fallPico });
     VW.store.set('vw-bag', bag);
-    VW.toast(`Added ${s.name} to Bag`);
+    VW.toast(`Added ${s.name}${fallPico ? ' with fall & pico' : ''} to Bag`);
     emit();
   };
-  VW.updateQty = (id, delta) => {
-    const item = bag.find(i => i.id === id);
+  VW.updateQty = (id, delta, fallPico = false) => {
+    fallPico = fallPico === true;
+    const item = bag.find(i => i.id === id && i.fallPico === fallPico);
     if (!item) return;
     item.qty += delta;
-    if (item.qty <= 0) bag = bag.filter(i => i.id !== id);
+    if (item.qty <= 0) bag = bag.filter(i => i.id !== id || i.fallPico !== fallPico);
     VW.store.set('vw-bag', bag);
     emit();
   };
   VW.clearBag = () => { bag = []; VW.store.set('vw-bag', bag); emit(); };
+
+  let pendingBagId = null;
+  const requestBagAdd = id => {
+    const s = VW.byId(id);
+    if (!s || !VW.inStock(s) || !VW.hasPrice(s)) return VW.addToBag(id);
+    if (!VW.openOverlay) { VW.toast('Please refresh the page to choose fall & pico options.'); return; }
+    pendingBagId = id;
+    VW.openOverlay('fall-pico-dialog');
+  };
 
   // ---------- Toast ----------
   let toastTimer;
@@ -251,11 +272,15 @@
 
   // Delegated clicks for card buttons work on every page, including dynamically rendered ones.
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-add],[data-wish],[data-qty],[data-remove]');
+    const t = e.target.closest('[data-add],[data-fall-pico-choice],[data-wish],[data-qty],[data-remove]');
     if (!t) return;
-    if (t.dataset.add) VW.addToBag(t.dataset.add);
+    if (t.dataset.add) requestBagAdd(t.dataset.add);
+    else if (t.dataset.fallPicoChoice) {
+      if (pendingBagId) VW.addToBag(pendingBagId, 1, t.dataset.fallPicoChoice === 'with');
+      pendingBagId = null;
+    }
     else if (t.dataset.wish) VW.toggleWishlist(t.dataset.wish);
-    else if (t.dataset.qty) VW.updateQty(t.dataset.qty, Number(t.dataset.delta));
-    else if (t.dataset.remove) VW.updateQty(t.dataset.remove, -Infinity);
+    else if (t.dataset.qty) VW.updateQty(t.dataset.qty, Number(t.dataset.delta), t.dataset.fallPicoVariant === 'with');
+    else if (t.dataset.remove) VW.updateQty(t.dataset.remove, -Infinity, t.dataset.fallPicoVariant === 'with');
   });
 })();

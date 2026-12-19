@@ -17,21 +17,23 @@
     wrap.innerHTML = `
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
       <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-        ${VW.bag.items().map(({ saree: s, qty }) => `
+        ${VW.bag.items().map(({ saree: s, qty, fallPico, unitPrice }) => `
         <div class="flex items-center gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md">
           <a href="${url('pages/product.html?id=' + s.id)}"><img src="${esc(VW.imgSrc(s))}" alt="${esc(s.name)}" class="img-fallback h-28 w-24 rounded-sm object-cover"></a>
           <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
             <a href="${url('pages/product.html?id=' + s.id)}" class="font-title text-title-md text-light-on-surface hover:text-light-primary">${esc(s.name)}</a>
             <span class="font-body text-body-sm text-light-on-surface-variant">${esc(s.subtitle)}</span>
             <span class="font-mono text-mono-md text-light-primary tabular-nums">${formatINR(s.price)}</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Fall &amp; pico: ${fallPico ? `With (+${formatINR(VW.FALL_PICO_CHARGE)} each)` : 'Without'}</span>
+            ${fallPico ? `<span class="font-mono text-mono-sm text-light-primary tabular-nums">Each with finishing: ${formatINR(unitPrice)}</span>` : ''}
             <div class="flex items-center gap-gutter-sm pt-gutter-xs">
-              <button type="button" data-qty="${s.id}" data-delta="-1" aria-label="Decrease quantity" class="h-8 w-8 rounded-full border border-light-outline-variant hover:border-light-primary">−</button>
+              <button type="button" data-qty="${s.id}" data-fall-pico-variant="${fallPico ? 'with' : 'without'}" data-delta="-1" aria-label="Decrease quantity" class="h-8 w-8 rounded-full border border-light-outline-variant hover:border-light-primary">−</button>
               <span class="font-mono text-mono-md tabular-nums w-6 text-center">${qty}</span>
-              <button type="button" data-qty="${s.id}" data-delta="1" aria-label="Increase quantity" class="h-8 w-8 rounded-full border border-light-outline-variant hover:border-light-primary">+</button>
-              <button type="button" data-remove="${s.id}" class="ml-auto font-label text-label-md text-light-on-surface-variant underline hover:text-light-primary">Remove</button>
+              <button type="button" data-qty="${s.id}" data-fall-pico-variant="${fallPico ? 'with' : 'without'}" data-delta="1" aria-label="Increase quantity" class="h-8 w-8 rounded-full border border-light-outline-variant hover:border-light-primary">+</button>
+              <button type="button" data-remove="${s.id}" data-fall-pico-variant="${fallPico ? 'with' : 'without'}" class="ml-auto font-label text-label-md text-light-on-surface-variant underline hover:text-light-primary">Remove</button>
             </div>
           </div>
-          <span class="hidden sm:block font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(s.price * qty)}</span>
+          <span class="hidden sm:block font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(unitPrice * qty)}</span>
         </div>`).join('')}
       </div>
       <aside class="lg:col-span-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm lg:sticky lg:top-28">

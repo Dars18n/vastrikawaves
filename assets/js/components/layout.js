@@ -158,6 +158,20 @@
       </div>
     </div>
 
+    <div id="fall-pico-dialog" class="overlay hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="fall-pico-title" aria-describedby="fall-pico-description">
+      <div class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="fall-pico-title" class="font-headline text-headline-md text-light-primary">Add fall &amp; pico?</h2>
+          ${closeBtn('Cancel adding to bag')}
+        </div>
+        <p id="fall-pico-description" class="my-gutter-md font-body text-body-sm text-light-on-surface-variant">Choose an option for this saree. Fall &amp; pico finishing adds ₹${VW.FALL_PICO_CHARGE} per saree.</p>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-fall-pico-choice="without" data-close class="w-full rounded-full border border-light-primary py-gutter-sm text-light-primary hover:bg-light-surface-container-low"><span class="font-label text-label-md">Without fall &amp; pico</span></button>
+          <button type="button" data-fall-pico-choice="with" data-close class="w-full rounded-full bg-light-primary py-gutter-sm text-light-on-primary hover:bg-light-primary-container hover:text-light-on-surface"><span class="font-label text-label-md">With fall &amp; pico · +₹${VW.FALL_PICO_CHARGE}</span></button>
+        </div>
+      </div>
+    </div>
+
     <div id="wishlist-drawer" class="overlay hidden fixed inset-0 z-50 flex justify-end bg-black/60" role="dialog" aria-modal="true" aria-labelledby="wishlist-title">
       <div class="panel-right flex w-full max-w-md flex-col bg-light-surface-container-lowest p-gutter-md sm:p-gutter-lg border-l border-light-outline-variant">
         <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
@@ -178,17 +192,19 @@
   const emptyMsg = t => `<p class="font-body text-body-md text-light-on-surface-variant py-gutter-xl text-center">${t}</p>`;
   function bagRows() {
     if (VW.bag.isEmpty()) return emptyMsg('Your bag is currently empty. Explore our handloom weaves to add a saree.');
-    return VW.bag.items().map(({ saree: s, qty }) => `
+    return VW.bag.items().map(({ saree: s, qty, fallPico, unitPrice }) => `
       <div class="flex items-center gap-gutter-md rounded-md border border-light-outline-variant p-gutter-sm">
         <img src="${esc(VW.imgSrc(s))}" alt="${esc(s.name)}" class="img-fallback h-20 w-16 rounded-sm object-cover">
         <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
           <a href="${url('pages/product.html?id=' + s.id)}" class="font-title text-title-md text-light-on-surface hover:text-light-primary">${esc(s.name)}</a>
           <span class="font-mono text-mono-sm text-light-primary tabular-nums">${formatINR(s.price)}</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Fall &amp; pico: ${fallPico ? `With (+${formatINR(VW.FALL_PICO_CHARGE)} each)` : 'Without'}</span>
+          ${fallPico ? `<span class="font-mono text-mono-sm text-light-primary tabular-nums">Each with finishing: ${formatINR(unitPrice)}</span>` : ''}
           <div class="flex items-center gap-gutter-sm pt-gutter-xs">
-            <button type="button" data-qty="${s.id}" data-delta="-1" aria-label="Decrease quantity" class="h-7 w-7 rounded-full border border-light-outline-variant hover:border-light-primary">−</button>
+            <button type="button" data-qty="${s.id}" data-fall-pico-variant="${fallPico ? 'with' : 'without'}" data-delta="-1" aria-label="Decrease quantity" class="h-7 w-7 rounded-full border border-light-outline-variant hover:border-light-primary">−</button>
             <span class="font-mono text-mono-sm tabular-nums" aria-label="Quantity">${qty}</span>
-            <button type="button" data-qty="${s.id}" data-delta="1" aria-label="Increase quantity" class="h-7 w-7 rounded-full border border-light-outline-variant hover:border-light-primary">+</button>
-            <button type="button" data-remove="${s.id}" class="ml-auto font-label text-label-md text-light-on-surface-variant underline hover:text-light-primary">Remove</button>
+            <button type="button" data-qty="${s.id}" data-fall-pico-variant="${fallPico ? 'with' : 'without'}" data-delta="1" aria-label="Increase quantity" class="h-7 w-7 rounded-full border border-light-outline-variant hover:border-light-primary">+</button>
+            <button type="button" data-remove="${s.id}" data-fall-pico-variant="${fallPico ? 'with' : 'without'}" class="ml-auto font-label text-label-md text-light-on-surface-variant underline hover:text-light-primary">Remove</button>
           </div>
         </div>
       </div>`).join('');

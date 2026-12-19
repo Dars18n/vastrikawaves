@@ -6,11 +6,14 @@
   const { $, $$, esc, formatINR, url } = VW;
 
   function summary() {
-    $('#checkout-summary').innerHTML = VW.bag.items().map(({ saree: s, qty }) => `
+    $('#checkout-summary').innerHTML = VW.bag.items().map(({ saree: s, qty, fallPico, unitPrice }) => `
       <div class="flex items-center gap-gutter-md">
         <img src="${esc(VW.imgSrc(s))}" alt="${esc(s.name)}" class="img-fallback h-16 w-14 rounded-sm object-cover">
-        <div class="flex-1 min-w-0"><p class="font-title text-label-lg text-light-on-surface">${esc(s.name)}</p><p class="font-body text-body-sm text-light-on-surface-variant">Qty ${qty}</p></div>
-        <span class="font-mono text-mono-sm tabular-nums">${formatINR(s.price * qty)}</span>
+        <div class="flex-1 min-w-0">
+          <p class="font-title text-label-lg text-light-on-surface">${esc(s.name)}</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Fall &amp; pico: ${fallPico ? `With (+${formatINR(VW.FALL_PICO_CHARGE)} each)` : 'Without'} · Qty ${qty}</p>
+        </div>
+        <span class="font-mono text-mono-sm tabular-nums">${formatINR(unitPrice * qty)}</span>
       </div>`).join('');
     const t = VW.totals();
     $('#checkout-total').textContent = formatINR(t.total);
@@ -64,7 +67,10 @@
       shiprocket: null,
       couponCode: t.code, discount: t.discount, subtotal: t.subtotal, shipping: t.shipping,
       customer: data,
-      items: VW.bag.items().map(i => ({ id: i.id, qty: i.qty, name: i.saree.name, price: i.saree.price })),
+      items: VW.bag.items().map(i => ({
+        id: i.id, qty: i.qty, name: i.saree.name, price: i.unitPrice, basePrice: i.saree.price,
+        fallPico: i.fallPico, fallPicoCharge: i.fallPico ? VW.FALL_PICO_CHARGE : 0,
+      })),
       total: t.total,
     };
     const orders = VW.store.get('vw-orders', []);

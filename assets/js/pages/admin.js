@@ -173,6 +173,7 @@
 
   // ---------------------------------------------------------------- shared order row / invoice
   const payChip = p => `<span class="chip warn">${esc(p === 'COD' ? 'COD' : p || 'UPI')}</span>`;
+  const orderItemLabel = i => `${esc(i.name)}${typeof i.fallPico === 'boolean' ? `<br><span class="m">Fall &amp; pico: ${i.fallPico ? `With (+${inr(i.fallPicoCharge || 0)} per saree)` : 'Without'}</span>` : ''}`;
   function orderRow(o, i) {
     const c = o.customer || {};
     const n = (o.items || []).reduce((s, x) => s + x.qty, 0);
@@ -203,7 +204,7 @@
       <div class="r"><div><b>Order</b> #${esc(o.id)}<br><span class="m">${fmtD(o.placedAt)} ${fmtT(o.placedAt)}</span><br><span class="m">Payment: ${esc(c.payment || '')}</span></div>
       <div style="text-align:right"><b>${esc(c.name)}</b><br><span class="m">${esc(c.address)}<br>${esc(c.city)} ${esc(c.pin)}<br>${esc(c.phone)} · ${esc(c.email)}</span></div></div>
       <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>
-      ${(o.items || []).map(i => `<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${inr(i.price)}</td><td>${inr(i.price * i.qty)}</td></tr>`).join('')}</tbody></table>
+      ${(o.items || []).map(i => `<tr><td>${orderItemLabel(i)}</td><td>${i.qty}</td><td>${inr(i.price)}</td><td>${inr(i.price * i.qty)}</td></tr>`).join('')}</tbody></table>
       ${o.discount ? `<div class="r"><span>Discount (${esc(o.couponCode)})</span><span>− ${inr(o.discount)}</span></div>` : ''}
       <div class="r"><span>Delivery</span><span>${o.shipping ? inr(o.shipping) : 'Free'}</span></div>
       <div class="r" style="font-size:18px"><b>Total</b><b>${inr(o.total)}</b></div>
@@ -501,7 +502,7 @@
         const wa = c.phone ? `https://wa.me/91${String(c.phone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(msg)}` : '';
         return `<tr class="${k % 2 ? 'alt' : ''}"><td><b style="font-size:15px">${esc(c.name || 'Guest')}</b><div class="muted small">Session: ${esc(c.sid)}</div></td>
           <td class="cust"><span class="line" style="color:var(--text);font-size:14px">${esc(c.email || '—')} ${c.email ? `<button class="icon-btn" data-act="copy" data-v="${esc(c.email)}"><span class="material-symbols-outlined" style="font-size:15px">content_copy</span></button>` : ''}</span><span class="line" style="color:var(--text);font-size:14px"><span class="material-symbols-outlined ph" style="font-size:15px">call</span>${c.phone ? '+91 ' + esc(c.phone) : '—'}</span></td>
-          <td>${(c.items || []).map(i => `<div class="prod" style="margin-bottom:4px"><img src="${esc(imgUrl(i.image))}" style="width:28px;height:38px" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"><span style="font-size:13px">${i.qty}× ${esc(i.name)}</span></div>`).join('')}</td>
+          <td>${(c.items || []).map(i => `<div class="prod" style="margin-bottom:4px"><img src="${esc(imgUrl(i.image))}" style="width:28px;height:38px" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"><span style="font-size:13px">${i.qty}× ${esc(i.name)}${typeof i.fallPico === 'boolean' ? `<br>Fall &amp; pico: ${i.fallPico ? `With (+${inr(i.fallPicoCharge || 0)} each)` : 'Without'}` : ''}</span></div>`).join('')}</td>
           <td style="font-weight:600;font-size:16px">${inr(c.total)}</td><td>${fmtShort(c.lastActive)},<br><span class="muted small">${fmtT(c.lastActive)}</span></td>
           <td><span class="chip ${col[c.status] || 'gray'}">${esc(c.status)}</span></td>
           <td><div class="wrap-actions"><div class="act">${wa ? `<a class="btn sm green" target="_blank" rel="noopener" href="${wa}">WhatsApp</a>` : ''}${c.email ? `<a class="btn sm blue" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('You left something behind at Vastrika Weaves')}&body=${encodeURIComponent(msg)}">Email</a>` : ''}</div>
@@ -562,7 +563,7 @@
     'order-view'(el) {
       const o = DB.orders().find(x => x.id === el.dataset.id); if (!o) return; const c = o.customer || {};
       openModal(`<h2>Order #${esc(o.id)}</h2><p class="muted" style="margin-top:-10px">${fmtD(o.placedAt)} · ${fmtT(o.placedAt)} · ${esc(c.payment)}</p>
-        <table><thead><tr><th>Item</th><th>Qty</th><th style="text-align:right">Amount</th></tr></thead><tbody>${(o.items || []).map(i => `<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td style="text-align:right">${inr(i.price * i.qty)}</td></tr>`).join('')}</tbody></table>
+        <table><thead><tr><th>Item</th><th>Qty</th><th style="text-align:right">Amount</th></tr></thead><tbody>${(o.items || []).map(i => `<tr><td>${orderItemLabel(i)}</td><td>${i.qty}</td><td style="text-align:right">${inr(i.price * i.qty)}</td></tr>`).join('')}</tbody></table>
         ${o.discount ? `<p style="text-align:right;margin:12px 0 0" class="muted">Coupon ${esc(o.couponCode)}: − ${inr(o.discount)}</p>` : ''}<p style="text-align:right;font-size:18px;font-weight:600;margin:6px 0 16px">Total ${inr(o.total)}</p>
         <p style="margin:0"><b>${esc(c.name)}</b><br><span class="muted">${esc(c.address)}, ${esc(c.city)} ${esc(c.pin)}<br>${esc(c.phone)} · ${esc(c.email)}</span></p>
         <div class="modal-foot"><button class="btn" data-act="modal-close">Close</button><button class="btn primary" data-act="invoice" data-id="${esc(o.id)}">Print Invoice</button></div>`);
