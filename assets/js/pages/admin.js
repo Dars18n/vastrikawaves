@@ -30,6 +30,15 @@
   const imgUrl = p => (/^(https?:|data:)/.test(p || '') ? p : '../' + (p || ''));
   const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="112"><rect width="80" height="112" fill="#2A0C14"/><text x="40" y="60" font-size="10" text-anchor="middle" fill="#B8AA98" font-family="Arial">No photo</text></svg>');
 
+  function mountWhatsapp() {
+    const number = String(((window.SITE || {}).contact || {}).whatsapp || '').replace(/\D/g, '');
+    if (!number || $('#whatsapp-fab')) return;
+    const message = encodeURIComponent(`Hi ${(window.SITE || {}).name || 'Vastrika Weaves'}, I have a question.`);
+    document.body.insertAdjacentHTML('beforeend', `<a id="whatsapp-fab" href="https://wa.me/${number}?text=${message}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vastrika Weaves on WhatsApp" title="Chat with us on WhatsApp" class="btn" style="position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;background:#25D366;color:#fff;border:0;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)">
+      <span class="material-symbols-outlined" aria-hidden="true">chat</span><span>WhatsApp</span>
+    </a>`);
+  }
+
   let toastTimer;
   function toast(msg) {
     const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden');
@@ -134,6 +143,7 @@
 
   // ---------------------------------------------------------------- shell
   function boot() {
+    mountWhatsapp();
     if (!authed()) return loginView();
     tab = routeTab();
     const meta = TABS.find(t => t[0] === tab);
@@ -415,10 +425,10 @@
         <div class="two-col">
           <div><h3 style="font-size:16px;margin-bottom:16px;display:flex;gap:8px;align-items:center"><span class="material-symbols-outlined">confirmation_number</span>Create / Edit Coupon Code</h3>
             <form id="coupon-form" class="form-grid">
-              <label class="fld"><span>Coupon Code *</span><input class="inp mono" name="code" required placeholder="E.G. VASTRIKA20" style="text-transform:uppercase" value="${esc(c ? c.code : '')}"></label>
+              <label class="fld"><span>Coupon Code *</span><input class="inp mono" name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" title="Use 3–32 letters, numbers, hyphens, or underscores." placeholder="E.G. VASTRIKA20" style="text-transform:uppercase" value="${esc(c ? c.code : '')}"></label>
               <label class="fld"><span>Discount Type</span><select class="sel" name="type" data-change="coupon-type"><option value="percent" ${c && c.type === 'flat' ? '' : 'selected'}>Percentage (%)</option><option value="flat" ${c && c.type === 'flat' ? 'selected' : ''}>Flat Amount (₹)</option></select></label>
-              <label class="fld"><span id="cp-val-lbl">Discount Value * (${c && c.type === 'flat' ? '₹' : '%'})</span><input class="inp" type="number" min="1" name="value" required placeholder="e.g. 15 for 15%" value="${c ? c.value : ''}"></label>
-              <label class="fld"><span>Min Order (₹)</span><input class="inp" type="number" min="0" name="min" placeholder="0 for no min" value="${c && c.min ? c.min : ''}"></label>
+              <label class="fld"><span id="cp-val-lbl">Discount Value * (${c && c.type === 'flat' ? '₹' : '%'})</span><input class="inp" type="number" min="1" step="1" name="value" required placeholder="e.g. 15 for 15%" value="${c ? c.value : ''}"></label>
+              <label class="fld"><span>Min Order (₹)</span><input class="inp" type="number" min="0" step="1" name="min" placeholder="0 for no min" value="${c && c.min ? c.min : ''}"></label>
               <label class="fld" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" name="active" ${!c || c.active ? 'checked' : ''}><span>Active immediately</span></label>
               <button class="btn primary" style="justify-content:center" type="submit">${c ? 'Save Coupon' : '+ Add Coupon'}</button>
             </form></div>
@@ -427,7 +437,7 @@
             <form id="tester" style="display:flex;gap:10px;flex-wrap:wrap"><label class="fld" style="flex:1;min-width:150px"><span>Coupon Code</span><input class="inp mono" name="code" placeholder="E.G. FIRST10" style="text-transform:uppercase"></label>
               <label class="fld" style="width:140px"><span>Cart Total (₹)</span><input class="inp" type="number" name="total" value="15000" min="1"></label>
               <button class="btn primary" style="align-self:flex-end" type="submit">Test Code</button></form><div id="test-out"></div></div>
-        </div><div id="body"></div></div>`;
+        </div><p class="muted small" style="padding:0 24px 16px;margin:0">Coupons are stored in this browser profile and are not shared with shoppers on other devices.</p><div id="body"></div></div>`;
     },
     body() {
       const list = DB.coupons();
@@ -585,8 +595,8 @@
     'img-add-url'() { const i = $('#img-url'), v = i.value.trim(); if (v) { modalImages.push(v); i.value = ''; drawModalImgs(); } },
     'coupon-refresh': () => { couponEdit = null; boot(); },
     'coupon-edit'(el) { couponEdit = DB.coupons().find(c => c.code === el.dataset.code) || null; boot(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
-    'coupon-toggle'(el) { const all = DB.coupons(), c = all.find(x => x.code === el.dataset.code); if (c) { c.active = !c.active; DB.saveCoupons(all); refresh(); toast(`${c.code} ${c.active ? 'enabled' : 'disabled'}`); } },
-    'coupon-del'(el) { if (confirm(`Delete coupon ${el.dataset.code}?`)) { DB.saveCoupons(DB.coupons().filter(c => c.code !== el.dataset.code)); refresh(); toast('Coupon deleted'); } },
+    'coupon-toggle'(el) { const all = DB.coupons(), c = all.find(x => x.code === el.dataset.code); if (c) { c.active = !c.active; if (DB.saveCoupons(all)) { refresh(); toast(`${c.code} ${c.active ? 'enabled' : 'disabled'}`); } } },
+    'coupon-del'(el) { if (confirm(`Delete coupon ${el.dataset.code}?`) && DB.saveCoupons(DB.coupons().filter(c => c.code !== el.dataset.code))) { refresh(); toast('Coupon deleted'); } },
     'coupon-test'(el) { const f = $('#tester'); f.code.value = el.dataset.code; testCoupon(el.dataset.code, Number(f.total.value) || 0); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
     inq(el) {
       const src = el.dataset.src, i = Number(el.dataset.i), s = el.dataset.s;
@@ -636,12 +646,18 @@
     if (f.id === 'prod-form') { e.preventDefault(); saveProductForm(f); }
     else if (f.id === 'coupon-form') {
       e.preventDefault();
-      const d = Object.fromEntries(new FormData(f)), code = d.code.trim().toUpperCase().replace(/\s+/g, '');
-      const all = DB.coupons(), old = all.find(c => c.code === code);
+      const d = Object.fromEntries(new FormData(f)), code = d.code.trim().toUpperCase();
+      const all = DB.coupons(), old = couponEdit ? all.find(c => c.code === couponEdit.code) : all.find(c => c.code === code);
+      const duplicate = all.find(c => c.code === code && c !== old);
+      const value = Number(d.value), min = Number(d.min || 0);
+      if (!/^[A-Z0-9_-]{3,32}$/.test(code)) return toast('Use 3–32 letters, numbers, hyphens, or underscores for the code');
+      if (duplicate) return toast('A coupon with this code already exists');
+      if (!Number.isInteger(value) || value < 1) return toast('Discount value must be a positive whole number');
+      if (!Number.isInteger(min) || min < 0) return toast('Minimum order must be a whole number of 0 or more');
       if (d.type === 'percent' && Number(d.value) > 100) return toast('Percentage cannot exceed 100');
-      const rec = { code, type: d.type, value: Number(d.value), min: Number(d.min) || 0, active: !!d.active, createdAt: old ? old.createdAt : new Date().toISOString() };
+      const rec = { code, type: d.type, value, min, active: !!d.active, createdAt: old ? old.createdAt : new Date().toISOString() };
       if (old) Object.assign(old, rec); else all.unshift(rec);
-      DB.saveCoupons(all); couponEdit = null; toast(old ? 'Coupon updated' : 'Coupon added'); boot();
+      if (DB.saveCoupons(all)) { couponEdit = null; toast(old ? 'Coupon updated' : 'Coupon added'); boot(); }
     } else if (f.id === 'tester') { e.preventDefault(); testCoupon(f.code.value, Number(f.total.value) || 0); }
   });
   window.addEventListener('hashchange', () => { if (authed()) boot(); });

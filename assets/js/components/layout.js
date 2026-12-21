@@ -8,6 +8,15 @@
 
   const navLink = (n, cls, extra = '') => `<a href="${url(n.href)}" class="${cls}${activeNav === n.key ? ' text-light-primary font-semibold' : ''}" ${extra}>${n.label}</a>`;
 
+  function whatsappHTML() {
+    const number = String((SITE.contact || {}).whatsapp || '').replace(/\D/g, '');
+    if (!number) return '';
+    const message = encodeURIComponent(`Hi ${SITE.name}, I have a question.`);
+    return `<a id="whatsapp-fab" href="https://wa.me/${number}?text=${message}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ${esc(SITE.name)} on WhatsApp" title="Chat with us on WhatsApp" class="inline-flex items-center gap-2 rounded-full px-4 py-3 font-label text-label-md text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold" style="position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;background:#25D366">
+      <span class="material-symbols-outlined" aria-hidden="true">chat</span><span>WhatsApp</span>
+    </a>`;
+  }
+
   // ---------- Header ----------
   function headerHTML() {
     const desktopLink = 'rounded-full px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change';
@@ -266,6 +275,7 @@
     $('#site-header').innerHTML = headerHTML();
     $('#site-footer').innerHTML = footerHTML();
     $('#site-overlays').innerHTML = overlaysHTML();
+    if (!$('#whatsapp-fab')) document.body.insertAdjacentHTML('beforeend', whatsappHTML());
     $('#year').textContent = new Date().getFullYear();
 
     $('#open-menu-btn').addEventListener('click', () => openOverlay('mobile-menu'));
