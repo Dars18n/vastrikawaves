@@ -42,7 +42,15 @@ const orderPhotos = names => names.some(n => /^\d/.test(n))
   ? [...names].sort(natural)
   : [...names].sort((a, b) => rank(a) - rank(b) || natural(a, b))
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
-const safe = s => s.trim().replace(/\s+/g, '-').replace(/[^A-Za-z0-9._-]/g, '')
+// order.txt in a saree folder (one file name per line) sets the exact photo order: front view, back view, details.
+// Photos not listed there follow, in the automatic order above.
+const orderFrom = (dir, names) => {
+  const f = path.join(dir, 'order.txt')
+  if (!existsSync(f)) return orderPhotos(names)
+  const listed = readFileSync(f, 'utf8').split(/\r?\n/).map(s => s.trim()).filter(s => names.includes(s))
+  return [...new Set(listed), ...orderPhotos(names.filter(n => !listed.includes(n)))]
+}
+const safe =s => s.trim().replace(/\s+/g, '-').replace(/[^A-Za-z0-9._-]/g, '')
 
 if (!existsSync(ROOT) || !statSync(ROOT).isDirectory()) {
   console.error(`Folder "${ROOT}" not found. Put the unzipped saree folders inside it, or pass the path as an argument.`)
@@ -95,7 +103,7 @@ let uploaded = 0, removed = 0
 
 for (const folder of folders) {
   const code = resolveCode(path.basename(folder))
-  const files = orderPhotos(readdirSync(path.join(ROOT, folder)).filter(isImage))
+  const files = orderFrom(path.join(ROOT, folder), readdirSync(path.join(ROOT, folder)).filter(isImage))
   if (!files.length) { empty.push(folder); continue }
   if (!knownSkus.has(code)) { unknown.push(folder); continue }   // never create stray folders in the bucket
 

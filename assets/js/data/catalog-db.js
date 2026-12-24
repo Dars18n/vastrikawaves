@@ -54,8 +54,15 @@
       const sheetNoBlouse = new Map((window.SAREES || []).filter(s => s && s.id && /without blouse/i.test(s.length || '')).map(s => [s.id, s]));
       const sheetOccasions = new Map((window.SAREES || []).filter(s => s && s.id && Array.isArray(s.occasions) && s.occasions.length).map(s => [s.id, s.occasions]));
       const sheetWithBlouse = new Map((window.SAREES || []).filter(s => s && s.id && (s.features || []).some(feature => /with blouse piece/i.test(feature))).map(s => [s.id, s]));
+      const sheet = (window.SAREES || []).filter(s => s && s.id && !s.sample);
+      const sheetImages = new Map(sheet.filter(s => Array.isArray(s.images) && s.images.length).map(s => [s.id, s.images]));
+      const inDb = new Set(rows.map(r => r.id));
+      // Sarees that are live in the sheet (with photos) but not in the database yet are shown from the sheet.
+      const sheetOnly = sheet.filter(s => !inDb.has(s.id) && s.active !== false && s.stock > 0 && sheetImages.has(s.id));
       window.SAREES = rows.map(row => {
         const saree = toSaree(row);
+        // Photo order is set in the sheet's photo list (saree-images/<n>/order.txt): front, back, then details.
+        if (sheetImages.has(saree.id)) { saree.images = sheetImages.get(saree.id); saree.image = saree.images[0]; }
         if (sheetPrices.has(saree.id)) saree.price = sheetPrices.get(saree.id);
         // The sheet knows which sarees come without a blouse piece; don't let an older database row say "with".
         const noBlouse = sheetNoBlouse.get(saree.id);
@@ -68,7 +75,7 @@
           saree.features = sheetBlouse.features;
         }
         return saree;
-      });
+      }).concat(sheetOnly);
       window.VW_CATALOG_SOURCE = source;       // 'supabase' | 'cache' | 'cache-old'; stays 'static' otherwise
     }
   };
