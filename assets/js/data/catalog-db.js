@@ -51,13 +51,17 @@
   const use = (rows, source) => {
     if (rows && rows.length) {
       const sheetPrices = new Map((window.SAREES || []).filter(s => s && s.id && s.price != null).map(s => [s.id, s.price]));
-      const sheetNoBlouse = new Map((window.SAREES || []).filter(s => s && s.id && /without blouse/i.test(s.length || '')).map(s => [s.id, s.length]));
+      const sheetNoBlouse = new Map((window.SAREES || []).filter(s => s && s.id && /without blouse/i.test(s.length || '')).map(s => [s.id, s]));
+      const sheetOccasions = new Map((window.SAREES || []).filter(s => s && s.id && Array.isArray(s.occasions) && s.occasions.length).map(s => [s.id, s.occasions]));
       const sheetWithBlouse = new Map((window.SAREES || []).filter(s => s && s.id && (s.features || []).some(feature => /with blouse piece/i.test(feature))).map(s => [s.id, s]));
       window.SAREES = rows.map(row => {
         const saree = toSaree(row);
         if (sheetPrices.has(saree.id)) saree.price = sheetPrices.get(saree.id);
         // The sheet knows which sarees come without a blouse piece; don't let an older database row say "with".
-        if (sheetNoBlouse.has(saree.id)) saree.length = sheetNoBlouse.get(saree.id);
+        const noBlouse = sheetNoBlouse.get(saree.id);
+        if (noBlouse) { saree.length = noBlouse.length; saree.features = noBlouse.features; }
+        // Collections come from the sheet too, so a database row can't add a saree to extra collections.
+        if (sheetOccasions.has(saree.id)) { saree.occasions = sheetOccasions.get(saree.id); saree.occasion = saree.occasions[0]; }
         const sheetBlouse = sheetWithBlouse.get(saree.id);
         if (sheetBlouse) {
           saree.length = sheetBlouse.length;
