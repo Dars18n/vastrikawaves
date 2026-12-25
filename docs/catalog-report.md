@@ -1,6 +1,6 @@
-# Catalogue report — generated 2026-12-24
+# Catalogue report — generated 2026-12-25
 
-Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **33 shown on the site** · 69 sold (hidden) · 3 shown as “Price on request” (no selling price in the sheet) · 33 with photos
+Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **33 shown on the site** · 69 sold (hidden) · 1 shown as “Price on request” (no selling price in the sheet) · 33 with photos
 
 ## Counts per category (sarees currently shown)
 
@@ -128,11 +128,11 @@ Source: `Details_for_website.xlsx` · **346 sarees in the sheet** · **33 shown 
 
 ## Things to check with the client
 
-- **All 6 sarees that have photos / are marked “Shared for website” have no selling price** (FW-PSSIL-RED-184, FW-SIL-ORN-192, FW-SIL-GRN-193, PW-SIL-ORG-300, PW-SIL-GRN-301, PW-SIL-WHT-302). They will show “Price on request” until a price is entered.
+- **All 4 sarees that have photos / are marked “Shared for website” have no selling price** (FW-PSSIL-RED-184, FW-SIL-ORN-192, FW-SIL-GRN-193, PW-SIL-ORG-300). They will show “Price on request” until a price is entered.
 - **Occasion balance:** 10 of 33 sarees fall in *Festive* because most SKUs carry the FW code. Only rows with a code/number of their own can move to other collections — update the *Category* column in the sheet to rebalance.
-- **Update sheets:** 5 file(s) in tools/source/updates — 58 sarees updated, 8 added; 44 priced at cost × 1.0. Their “Price” column is the cost price and is not shown.
+- **Update sheets:** 6 file(s) in tools/source/updates — 60 sarees updated, 8 added; 46 priced at cost × 1.0. Their “Price” column is the cost price and is not shown.
 - **Photos only:** 244 sarees have no photo yet and are hidden from the site (run with `--show-without-photos` to show them).
-- **Prices:** 186 rows have no “Selling Price” — shown as *Price on request* with an enquire button (run with `--hide-unpriced` to hide them instead).
+- **Prices:** 184 rows have no “Selling Price” — shown as *Price on request* with an enquire button (run with `--hide-unpriced` to hide them instead).
 - **Selling-price column is headed “200%” but is about 1.54× the cost price** (e.g. ₹1999 → ₹3144). The site uses the Selling Price column as written; the cost price is never published.
 - **“Speciality” column looks filled-down:** 20 rows say *Kanjivaram* on cotton/Paithani sarees. Those were ignored for the weave label (not used as a filter).
 - **Photos:** only sarees marked *Pictures = Done* have photos; name each file after the SKU (e.g. `assets/img/products/FW-KOSIL-ORN-197.jpg`). Until then a branded placeholder shows.
